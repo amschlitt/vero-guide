@@ -26,7 +26,7 @@ for t,p,b in secs:
         g=lambda slug: main(f'how-to/{slug}/index.html')
         c='<h2>Arrival</h2><h3>Self check-in and door code</h3>'+g('check-in')+'<h3>Wi-Fi and TV</h3>'+g('wifi-tv')+'<h2>Departure</h2><h3>Checkout checklist</h3>'+g('checkout')+'<div class="card tip">Early check-in or late checkout? Message us in the Airbnb or VRBO app. A late checkout fee applies.</div>'
     body+=f'<section class="sec"><h1 class="sh">{t}</h1>{c}</section>'
-guides=[('Air conditioning and thermostat','thermostat'),('Private heated pool','pool'),('Fire pit and BBQ grill','fire-pit-grill'),('Bluetooth speakers','speakers'),('Washer and dryer','laundry'),('In-home safe','safe'),('Trash and recycling','trash')]
+guides=[('Air conditioning and thermostat','thermostat'),('Private heated pool','pool'),('Fire pit and BBQ grill','fire-pit-grill'),('Soundbar','soundbar'),('Washer and dryer','laundry'),('In-home safe','safe'),('Trash and recycling','trash')]
 g='<section class="sec"><h1 class="sh">How-to guides</h1><p>Each guide also has its own QR code in the house. Wi-Fi, TV, door code and checkout are in the Check-in and check-out section.</p>'
 for t,s in guides: g+=f'<h2>{t}</h2>'+main(f'how-to/{s}/index.html')
 body+=g+'</section>'

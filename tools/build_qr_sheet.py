@@ -21,7 +21,7 @@ items=[("Welcome Book","Start here: everything about the house and area","welcom
 ("How do I use the washer and dryer?","Washer and dryer","how-to/laundry/"),
 ("How does the pool work?","Private heated pool","how-to/pool/"),
 ("How do I use the fire pit and BBQ grill?","Fire pit and BBQ grill","how-to/fire-pit-grill/"),
-("How do I use the Bluetooth speakers?","Bluetooth speakers","how-to/speakers/"),
+("How do I use the soundbar?","Soundbar","how-to/soundbar/"),
 ("How do I use the safe?","In-home safe","how-to/safe/"),
 ("Where do the trash and recycling go?","Trash and recycling","how-to/trash/")]
 W,H=letter;mx,my=0.5*inch,0.5*inch;cw=(W-2*mx)/2;ch=(H-2*my)/6
