@@ -1,0 +1,21 @@
+name: Sync Airbnb calendar
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/sync_calendar.py availability.json
+        env:
+          CALENDAR_URLS: ${{ secrets.CALENDAR_URLS }}
+      - run: |
+          git config user.name "calendar-sync"
+          git config user.email "calendar-sync@users.noreply.github.com"
+          git add availability.json
+          git diff --cached --quiet || git commit -m "Update availability from Airbnb calendar"
+          git push

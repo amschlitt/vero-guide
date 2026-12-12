@@ -1,57 +1,374 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vero Beach Home with Private Heated Pool</title><style>
-:root{--ink:#1d2b2f;--muted:#5b6b70;--bg:#f6f3ec;--card:#fff;--accent:#0f766e;--accent2:#e07a3f;--line:#e4ded0}
-*{box-sizing:border-box}body{margin:0;font:17px/1.55 Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg)}
-.wrap{max-width:720px;margin:0 auto;padding:20px 18px 60px}
-header.hero{background:linear-gradient(135deg,#0f766e,#14938a);color:#fff;padding:34px 18px 30px}
-header.hero .wrap{padding:0 18px}
-h1{font-size:2rem;line-height:1.15;margin:.2em 0 .3em}h2{font-size:1.3rem;margin:1.6em 0 .4em;color:var(--accent)}
-.eyebrow{font:600 .8rem/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
-.sub{opacity:.92;margin:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
-ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
-ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--line)}
-ol.steps li:last-child{border-bottom:0}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:11px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font:700 .95rem/32px system-ui,sans-serif;text-align:center}
-.tip{border-left:4px solid var(--accent2);background:#fff7f0}
-.warn{border-left:4px solid #b42318;background:#fff3f1}
-.fill{background:#fff3b0;border-radius:4px;padding:0 4px;font-family:system-ui,sans-serif;font-size:.9em}
-a{color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.grid a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-family:system-ui,sans-serif}
-.grid a b{display:block;color:var(--accent);margin-bottom:2px}
-footer{color:var(--muted);font:.85rem system-ui,sans-serif;margin-top:36px;text-align:center}
-table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230f766e%22/%3E%3Cg fill=%22%23fff%22%3E%3Cpath d=%22M30 58C31 44 32 34 36 24l4 1C37 35 36 45 38 58z%22/%3E%3Cpath d=%22M36 25C28 14 16 14 8 22c9-4 17-3 25 6z%22/%3E%3Cpath d=%22M36 25C34 12 24 6 14 8c9 1 16 6 18 18z%22/%3E%3Cpath d=%22M38 24C44 12 54 10 60 15c-9-1-15 2-19 11z%22/%3E%3Cpath d=%22M39 26C50 22 58 28 60 37c-6-7-13-9-22-6z%22/%3E%3Cpath d=%22M34 27C25 28 18 35 18 44c5-8 11-12 18-12z%22/%3E%3C/g%3E%3C/svg%3E"></head><body>
-<header class="hero"><div class="wrap"><div class="eyebrow">Vero Beach, Florida · Sleeps 4</div><h1>Vero Beach Home with Private Heated Pool</h1><p class="sub">Two bedrooms, one bath, your own pool and the beach 2.2 miles away.</p></div></header>
-<main class="wrap">
-<div class="card" style="font-size:1.1rem">Your own private heated pool, two queen bedrooms and everything you need within a mile. This cozy two-bedroom, one-bathroom cottage sleeps four and sits 2.2 miles from public beach access at South Beach Park, about 5 minutes by car, with Publix, pharmacies, coffee and restaurants just down the road.</div>
-<h2>Highlights</h2>
-<div class="grid">
-<a><b>Private heated pool</b>Fenced backyard with BBQ grill and fire pit</a>
-<a><b>Two queen bedrooms</b>Hotel-quality linens, blackout curtains, ceiling fans, sound machines</a>
-<a><b>Beach kit included</b>Cooler, umbrella, two chairs and beach towels</a>
-<a><b>Fast Wi-Fi and workspace</b>1 Gig Xfinity internet, dedicated desk, charging stations</a>
-<a><b>Fully equipped kitchen</b>Cookware, dishes, coffee maker, basic spices, dishwasher</a>
-<a><b>Easy self check-in</b>Keypad code unique to your stay</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vero Beach pool cottage</title>
+<meta name="claude:search" content="A one-page vacation rental website for a two-bedroom cottage with a private heated pool in a fenced backyard. Visitors read about the home, see monthly winter rates, check open dates on a calendar and send a booking request. Bright pool-blue and terracotta design with a large backyard photo, like a direct-booking rental site.">
+<meta name="description" content="Vero Beach, FL pool cottage for snowbirds: private heated pool in a fenced backyard, 2 bedrooms, sleeps 4, 2.2 miles to South Beach. Monthly winter rentals. Check dates and book direct.">
+<link rel="canonical" href="https://amschlitt.github.io/vero-guide/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vero Beach cottage with a private heated pool">
+<meta property="og:description" content="Fenced backyard, private heated pool, two bedrooms, 2.2 miles to the beach. Monthly snowbird stays in Vero Beach, Florida.">
+<meta property="og:image" content="https://amschlitt.github.io/vero-guide/pool.jpg">
+<meta property="og:url" content="https://amschlitt.github.io/vero-guide/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230f766e%22/%3E%3Cg fill=%22%23fff%22%3E%3Cpath d=%22M30 58C31 44 32 34 36 24l4 1C37 35 36 45 38 58z%22/%3E%3Cpath d=%22M36 25C28 14 16 14 8 22c9-4 17-3 25 6z%22/%3E%3Cpath d=%22M36 25C34 12 24 6 14 8c9 1 16 6 18 18z%22/%3E%3Cpath d=%22M38 24C44 12 54 10 60 15c-9-1-15 2-19 11z%22/%3E%3Cpath d=%22M39 26C50 22 58 28 60 37c-6-7-13-9-22-6z%22/%3E%3Cpath d=%22M34 27C25 28 18 35 18 44c5-8 11-12 18-12z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VacationRental",
+"name":"Vero Beach cottage with a private heated pool",
+"description":"Two-bedroom, one-bathroom cottage in Vero Beach, Florida with a private heated pool in a fenced backyard, BBQ grill and fire pit. Sleeps 4. 2.2 miles to South Beach Park. Monthly winter stays for snowbirds.",
+"url":"https://amschlitt.github.io/vero-guide/",
+"image":["https://amschlitt.github.io/vero-guide/pool.jpg"],
+"identifier":"DWE4101952",
+"address":{"@type":"PostalAddress","addressLocality":"Vero Beach","addressRegion":"FL","postalCode":"32960","addressCountry":"US"},
+"containsPlace":{"@type":"Accommodation","additionalType":"EntirePlace","numberOfBedrooms":2,"numberOfBathroomsTotal":1,"numberOfRooms":2,
+"occupancy":{"@type":"QuantitativeValue","maxValue":4},
+"bed":[{"@type":"BedDetails","numberOfBeds":1,"typeOfBed":"Queen"},{"@type":"BedDetails","numberOfBeds":1,"typeOfBed":"Queen"}],
+"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"privatePool","value":true},{"@type":"LocationFeatureSpecification","name":"heatedPool","value":true},{"@type":"LocationFeatureSpecification","name":"outdoorGrill","value":true},{"@type":"LocationFeatureSpecification","name":"wifi","value":true},{"@type":"LocationFeatureSpecification","name":"kitchen","value":true},{"@type":"LocationFeatureSpecification","name":"washerDryer","value":true},{"@type":"LocationFeatureSpecification","name":"ac","value":true},{"@type":"LocationFeatureSpecification","name":"freeParking","value":true},{"@type":"LocationFeatureSpecification","name":"petsAllowed","value":true},{"@type":"LocationFeatureSpecification","name":"smokingAllowed","value":false},{"@type":"LocationFeatureSpecification","name":"partiesAllowed","value":false}]}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is the pool private?","acceptedAnswer":{"@type":"Answer","text":"Yes. The heated pool is in the cottage's own fenced backyard and is only for your group."}},
+{"@type":"Question","name":"How far is the beach?","acceptedAnswer":{"@type":"Answer","text":"South Beach Park is 2.2 miles away, about five minutes by car. It is one of the beaches on Orchid Island, the barrier island that holds Vero Beach's oceanfront."}},
+{"@type":"Question","name":"Is the cottage on Orchid Island?","acceptedAnswer":{"@type":"Answer","text":"No. It is on the Vero Beach mainland, a short drive from the Orchid Island beaches, with Publix, pharmacies and restaurants within a mile."}},
+{"@type":"Question","name":"What is the minimum stay?","acceptedAnswer":{"@type":"Answer","text":"From January to April the cottage is rented by the calendar month: arrive on the 1st and stay through the last day of the month. At other times, stays are 30 nights or longer."}},
+{"@type":"Question","name":"Are pets allowed?","acceptedAnswer":{"@type":"Answer","text":"Yes, with approval: up to two small dogs or one medium dog, with a $150 pet fee per 14 days."}},
+{"@type":"Question","name":"Is tax included in the rate?","acceptedAnswer":{"@type":"Answer","text":"No. Florida sales tax and Indian River County tourist tax, 12% in total, are added to stays of six months or less."}}]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071f24);--ink:light-dark(#10292e,#e8f3f2);--mut:light-dark(#4b6266,#a6c0bf);--deep:#0b5d66;--pool:light-dark(#2bb3bd,#3fc9d1);--tc:light-dark(#c8502a,#f07a4f);--sand:light-dark(#f3efe7,#0d2a30);--line:light-dark(#dfe6e4,#1f454b);--panel:light-dark(#fff,#0e3036);--booked:light-dark(#f1d7cd,#5a2b1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.2vw,54px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700}
+h3{font-size:20px;font-weight:600}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;gap:18px;align-items:center;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Outfit,sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-weight:600;opacity:.9}
+nav a.cta{background:var(--tc);padding:8px 16px;border-radius:999px;opacity:1}
+.hero{background:var(--deep);color:#fff;padding:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}
+.hero figure{margin:0;position:relative;min-height:340px}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+.hero figcaption{position:absolute;left:16px;bottom:16px;background:rgb(7 31 36/.78);padding:6px 12px;border-radius:8px;font-size:14px}
+.hero .txt{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(28px,4vw,56px) clamp(24px,3vw,48px);display:flex;flex-direction:column;justify-content:center}
+.hero p{font-size:19px;color:#d8efee;margin:0 0 20px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.facts li{border:1px solid rgb(255 255 255/.35);border-radius:999px;padding:5px 14px;font-size:15px}
+.btn{display:inline-block;background:var(--tc);color:#fff;font:600 17px/1 "Source Sans 3",sans-serif;padding:15px 26px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;min-height:48px}
+.btn.alt{background:transparent;border:2px solid currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.day:focus-visible{outline:3px solid var(--pool);outline-offset:2px}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero figure{min-height:0;aspect-ratio:4/3}}
+.yard{background:var(--sand)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:19px;color:var(--mut);max-width:62ch}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 28px;margin:0;padding:0;list-style:none}
+.feat li{border-top:3px solid var(--pool);padding-top:10px}
+.feat b{display:block;font-family:Outfit,sans-serif;font-size:19px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:28px}
+.gal div{aspect-ratio:4/3;border-radius:10px;background:var(--panel);border:1px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--mut);font-size:14px;padding:10px}
+.small{font-size:14px;color:var(--mut)}
+.rates{display:grid;gap:12px;margin:18px 0}
+.rate{display:grid;grid-template-columns:88px minmax(0,1fr) 92px;align-items:center;gap:12px;font-weight:600}
+.rate i{display:block;height:26px;border-radius:6px;background:var(--pool)}
+.rate.peak i{background:var(--tc)}
+.rate span:last-child{text-align:right;font-family:Outfit,sans-serif;font-size:20px}
+.book{background:var(--deep);color:#fff}
+.book .lead{color:#cfe9e8}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.mo{background:var(--panel);color:var(--ink);border-radius:12px;padding:14px}
+.mo h3{font-size:17px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;font-size:14px}
+.grid .dw{color:var(--mut);font-size:13px}
+.day{border:0;background:transparent;color:inherit;font:inherit;padding:0;height:34px;border-radius:6px;cursor:pointer}
+.day:hover{background:light-dark(#e2f6f7,#14444a)}
+.day.past{color:var(--mut);opacity:.45;cursor:default;background:transparent}
+.day.bk{background:var(--booked);text-decoration:line-through;color:var(--mut);cursor:not-allowed}
+.day.sel{background:var(--pool);color:#05262a;font-weight:700}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;font-size:15px;color:#cfe9e8}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;background:#fff}
+.legend .l2::before{background:#f1d7cd}.legend .l3::before{background:#3fc9d1}
+#calnote{color:#cfe9e8;font-size:15px;margin:10px 0 0}
+form{background:var(--panel);color:var(--ink);border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+form .full{grid-column:1/-1}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px/1.4 "Source Sans 3",sans-serif;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+#est{border-radius:10px;background:var(--sand);padding:12px 14px;font-size:16px}
+#est.bad{background:var(--booked)}
+#out{display:none;white-space:pre-wrap;background:var(--sand);border-radius:10px;padding:14px;font-size:15px}
+.rules{columns:2 300px;column-gap:40px;padding-left:20px}
+.rules li{margin-bottom:8px;break-inside:avoid}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;font-size:18px;cursor:pointer;min-height:32px}
+details p{margin:8px 0 0;color:var(--mut)}
+footer{background:var(--deep);color:#cfe9e8;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+<b>Vero Beach Pool Cottage</b>
+<a href="#backyard">Backyard</a><a href="#home">Inside</a><a href="#rates">Rates</a><a href="#faq">FAQ</a><a class="cta" href="#dates">Check dates</a>
+</nav>
+
+<header class="hero">
+<div class="in">
+<figure><img src="pool.jpg" width="960" height="720" alt="Private heated pool with brick coping, two lounge chairs under an umbrella, palm trees and a fenced green lawn in the cottage's backyard"><figcaption>Your own backyard and heated pool</figcaption></figure>
+<div class="txt">
+<h1>Vero Beach cottage with a private heated pool</h1>
+<p>Spend the winter in your own fenced backyard, with a heated pool, palms and a fire pit. Two bedrooms, sleeps four, 2.2 miles to the beach.</p>
+<ul class="facts"><li>2 queen bedrooms</li><li>1 bath</li><li>Sleeps 4</li><li>Monthly stays</li><li>Pets welcome</li></ul>
+<div><a class="btn" href="#dates">Check open dates</a></div>
 </div>
-<h2>The space</h2>
-<div class="card"><table>
-<tr><th>Bedrooms</th><td>Two, each with a queen bed, blackout curtains, a ceiling fan and a sound machine</td></tr>
-<tr><th>Living area</th><td>Comfortable recliners, a soundbar and a Smart TV (sign in with your own streaming accounts)</td></tr>
-<tr><th>Bathroom</th><td>One full bath with a bathtub and hair dryer</td></tr>
-<tr><th>Laundry</th><td>Washer, dryer and iron</td></tr>
-<tr><th>Outdoors</th><td>Private heated pool, BBQ grill, fire pit, outdoor seating and free parking on site</td></tr>
-<tr><th>Comfort</th><td>Central air conditioning and heating</td></tr></table></div>
-<h2>The neighborhood</h2>
-<div class="card">Everyday needs are within a mile along US-1: Publix, Walmart Neighborhood Market, Walgreens, CVS, Wawa and Starbucks. South Beach Park is 2.2 miles away. Ocean Drive's boutiques, restaurants and Saturday farmers market at Humiston Park are a short drive further. Vero Beach is a relaxed, low-rise Treasure Coast town known for uncrowded beaches.</div>
-<h2>House rules at a glance</h2>
-<div class="card"><table>
-<tr><th>Guests</th><td>Up to 4. Renter must be 21 or older.</td></tr>
-<tr><th>Pets</th><td>Welcome with advance approval: up to 2 small dogs or one medium dog, with a pet fee</td></tr>
-<tr><th>Quiet hours</th><td>Neighbors live here year-round, so please keep evenings calm</td></tr>
-<tr><th>Not allowed</th><td>Parties, events and smoking</td></tr>
-<tr><th>Cameras</th><td>Exterior only: Ring doorbell at the front door and a camera facing the pool equipment. None inside.</td></tr></table></div>
-<h2>Book your stay</h2>
-<div class="card tip">Find us on Airbnb and VRBO. Message us through either app with questions about your dates.</div>
-<footer><a href="https://www.google.com/maps/search/?api=1&query=1381%203rd%20Court%2C%20Vero%20Beach%2C%20FL" target="_blank" rel="noopener" style="color:inherit">1381 3rd Court, Vero Beach, FL</a> &middot; Questions? Message us in the Airbnb or VRBO app.</footer></main></body></html>
+</div>
+</header>
+
+<section class="band yard" id="backyard">
+<div class="in two">
+<div>
+<h2>The backyard is the reason to stay</h2>
+<p class="lead">Behind the cottage is a private, fully fenced yard that is yours alone for the length of your stay. Mornings start with coffee by the pool, afternoons are for a swim in warm water, and evenings end around the fire pit.</p>
+</div>
+<ul class="feat">
+<li><b>Private heated pool</b>Only your group uses it, all winter long.</li>
+<li><b>Fenced for privacy</b>A wood privacy fence and tall greenery around the yard.</li>
+<li><b>Loungers and shade</b>Cushioned chaise lounges under a patio umbrella.</li>
+<li><b>Grill and fire pit</b>BBQ grill, fire pit and outdoor seating for warm evenings.</li>
+<li><b>Lawn and palms</b>Open grass, queen palms and tropical plantings.</li>
+<li><b>Pool towels included</b>Plus a beach kit with cooler, umbrella and two chairs.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="home">
+<div class="in">
+<h2>A cozy cottage for a whole season</h2>
+<p class="lead">This two-bedroom, one-bathroom cottage is set up for a month or more, not a weekend. It sits on the Vero Beach mainland, 2.2 miles from South Beach Park on Orchid Island, with Publix, pharmacies, coffee and restaurants within a mile along US-1.</p>
+<ul class="feat" style="margin-top:24px">
+<li><b>Bedrooms</b>Two queen beds with hotel-quality linens, blackout curtains, ceiling fans and sound machines.</li>
+<li><b>Kitchen</b>Fully equipped for real cooking, with a dishwasher, cookware, coffee maker and basic spices.</li>
+<li><b>Living room</b>Comfortable recliners, a soundbar and a smart TV for your own streaming accounts.</li>
+<li><b>Work and Wi-Fi</b>1 Gig Xfinity internet, a dedicated desk and charging stations.</li>
+<li><b>Laundry</b>Washer, dryer and iron in the house.</li>
+<li><b>Easy arrival</b>Self check-in with a door code unique to your stay, central air and heat, free parking for two cars.</li>
+</ul>
+</div>
+</section>
+
+<section class="band yard" id="rates">
+<div class="in two">
+<div>
+<h2>Snowbird season rates</h2>
+<p class="lead">January through April we rent by the calendar month: arrive on the 1st and stay through the last day of the month. Book one month or the whole season. Rates include cleaning. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
+<p class="small">Spring, summer and fall dates: send a request and we will quote you.</p>
+</div>
+<div>
+<div class="rates" id="ratebars"></div>
+<p class="small">Price per month for the whole cottage, before tax.</p>
+</div>
+</div>
+</section>
+
+<section class="band book" id="dates">
+<div class="in">
+<h2>Check dates and request your stay</h2>
+<p class="lead">Booked nights are crossed out on this calendar. For January to April, tap a month to book it whole, and tap a later month to add it. For other dates, pick your arrival and departure. Then send a request. We'll reply to confirm your dates, and nothing is charged until we do.</p>
+<div class="cal" id="cal" aria-label="Availability calendar"></div>
+<div class="legend"><span>Open</span><span class="l2">Booked</span><span class="l3">Your dates</span></div>
+<p id="calnote"></p>
+<div style="margin-top:28px">
+<form id="req" novalidate>
+<label>Arrival<input type="date" id="arr" required></label>
+<label>Departure<input type="date" id="dep" required></label>
+<div id="est" class="full" aria-live="polite">Pick your dates on the calendar or here to see an estimate.</div>
+<label>Your name<input id="nm" autocomplete="name" required></label>
+<label>Email<input id="em" type="email" autocomplete="email" required></label>
+<label>Phone<input id="ph" type="tel" autocomplete="tel"></label>
+<label>Guests<select id="gu"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Pets<select id="pe"><option>No pets</option><option>1 small dog</option><option>2 small dogs</option><option>1 medium dog</option></select></label>
+<label>Your home city and state<input id="ho" autocomplete="address-level2" placeholder="Where you live the rest of the year"></label>
+<label class="full">Anything we should know?<textarea id="ms" rows="3" placeholder="Who is coming, what brings you to Vero Beach"></textarea></label>
+<div class="full"><button class="btn" type="submit">Send booking request</button></div>
+<div id="out" class="full" aria-live="polite"></div>
+</form>
+</div>
+</div>
+</section>
+
+<section class="band" id="rules">
+<div class="in">
+<h2>Good to know before you book</h2>
+<ul class="rules">
+<li>Up to four guests. The renter must be 21 or older.</li>
+<li>Monthly guests sign a short vacation rental agreement before arrival.</li>
+<li>Pets welcome with approval: up to two small dogs or one medium dog, $150 pet fee per 14 days.</li>
+<li>No smoking of any kind indoors, and no parties or events.</li>
+<li>Quiet hours 10 pm to 8 am. Our neighbors live here year-round.</li>
+<li>The pool has no lifeguard. Children stay within arm's reach of an adult.</li>
+<li>A pool service visits weekly and needs backyard access.</li>
+<li>Exterior cameras only: a doorbell camera and one facing the pool equipment. None inside.</li>
+</ul>
+</div>
+</section>
+
+<section class="band yard" id="faq">
+<div class="in" style="max-width:860px">
+<h2>Questions snowbirds ask</h2>
+<details><summary>Is the pool private?</summary><p>Yes. The heated pool is in the cottage's own fenced backyard and is only for your group.</p></details>
+<details><summary>How far is the beach?</summary><p>South Beach Park is 2.2 miles away, about five minutes by car. It is one of the beaches on Orchid Island, the barrier island that holds Vero Beach's oceanfront, along with the shops and restaurants of Ocean Drive.</p></details>
+<details><summary>Is the cottage on Orchid Island?</summary><p>No. It is on the Vero Beach mainland, a short drive from the Orchid Island beaches, with Publix, pharmacies and restaurants within a mile.</p></details>
+<details><summary>What is the minimum stay?</summary><p>From January to April the cottage is rented by the calendar month: arrive on the 1st and stay through the last day of the month, checking out on the 1st of the next month. Book one month or the whole season. At other times, stays are 30 nights or longer.</p></details>
+<details><summary>Is this calendar up to date?</summary><p>Booked nights are blocked on this calendar, and we confirm every request against our booking calendar before anything is charged.</p></details>
+<details><summary>Is tax included in the rate?</summary><p>No. Florida sales tax and Indian River County tourist tax, 12% in total, are added to stays of six months or less.</p></details>
+<details><summary>Is the rental licensed?</summary><p>Yes. Florida vacation rental license DWE4101952, which you can look up at MyFloridaLicense.com.</p></details>
+</div>
+</section>
+
+<footer class="band">
+<div class="in">
+<span>Vero Beach Pool Cottage · Vero Beach, Florida 32960 · Florida vacation rental license DWE4101952</span>
+<span>The exact address is sent with your booking confirmation.</span>
+</div>
+</footer>
+
+<script>
+{
+const CONFIG={
+  email:["amschlitt","gmail.com"].join("@"), // booking inbox, split so address scrapers miss it
+  minNights:30,
+  season:[1,2,3,4],               // months rented only as whole calendar months
+  febAlone:false,                 // February alone is 28 nights; false = book it with January or March
+  rates:{1:4500,2:5200,3:5200,4:4500}, // month number: price for a full month
+  taxRate:0.12
+};
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const today=new Date();today.setHours(0,0,0,0);
+let booked=new Set(),arr=null,dep=null;
+
+const top=Math.max(...Object.values(CONFIG.rates));
+$("ratebars").innerHTML=Object.entries(CONFIG.rates).map(([m,v])=>`<div class="rate${v===top?" peak":""}"><span>${MN[m-1]}</span><i style="width:${Math.round(v/top*100)}%"></i><span>${money(v)}</span></div>`).join("");
+
+function estimate(a,d){
+  let total=0,quote=false;
+  for(let x=new Date(a);x<d;x.setDate(x.getDate()+1)){
+    const r=CONFIG.rates[x.getMonth()+1];
+    if(!r){quote=true;continue}
+    total+=r/new Date(x.getFullYear(),x.getMonth()+1,0).getDate();
+  }
+  return{total,quote};
+}
+function clash(a,d){for(let x=new Date(a);x<d;x.setDate(x.getDate()+1))if(booked.has(iso(x)))return iso(x);return null}
+
+const inSeason=d=>CONFIG.season.includes(d.getMonth()+1);
+const first=d=>new Date(d.getFullYear(),d.getMonth(),1);
+const next1=d=>new Date(d.getFullYear(),d.getMonth()+1,1);
+const feb=(a,d)=>a.getMonth()===1&&a.getDate()===1&&+d===+next1(a);
+function seasonRule(a,d){
+  for(let x=new Date(a);x<d;x.setDate(x.getDate()+1)){
+    if(inSeason(x)&&(a>first(x)||d<next1(x)))
+      return `${MN[x.getMonth()]} is booked as a whole month only: arrive ${MN[x.getMonth()]} 1 and check out ${MN[(x.getMonth()+1)%12]} 1.`;
+  }
+  if(feb(a,d)&&!CONFIG.febAlone)return "February is 28 nights, under our 30-night minimum, so please book it together with January or March.";
+  return null;
+}
+function update(){
+  const e=$("est");e.className="full";
+  if(!arr||!dep){e.textContent="Pick your dates on the calendar or here to see an estimate.";drawSel();return}
+  const n=Math.round((dep-arr)/864e5);
+  if(n<=0){e.className="full bad";e.textContent="Departure needs to be after arrival.";drawSel();return}
+  const c=clash(arr,dep);
+  if(c){e.className="full bad";e.textContent=`Sorry, ${parse(c).toLocaleDateString("en-US",{month:"long",day:"numeric"})} is already booked. Please choose other dates.`;drawSel();return}
+  const rule=seasonRule(arr,dep);
+  if(rule){e.className="full bad";e.textContent=rule;drawSel();return}
+  if(n<CONFIG.minNights&&!feb(arr,dep)){e.className="full bad";e.textContent=`That's ${n} nights. Stays are ${CONFIG.minNights} nights or longer.`;drawSel();return}
+  const{total,quote}=estimate(arr,dep);
+  e.textContent=quote
+    ?`${n} nights. Some of these dates are outside January to April, so we'll send you a quote.`
+    :`${n} nights · about ${money(total)} plus ${money(total*CONFIG.taxRate)} tax, ${money(total*(1+CONFIG.taxRate))} in total.`;
+  drawSel();
+}
+function drawSel(){
+  document.querySelectorAll(".day[data-d]").forEach(b=>{
+    const d=parse(b.dataset.d);
+    b.classList.toggle("sel",!!arr&&(+d===+arr||(dep&&d>=arr&&d<=dep)));
+  });
+}
+function drawCal(){
+  const start=new Date(today.getFullYear(),today.getMonth(),1);
+  let h="";
+  for(let i=0;i<8;i++){
+    const m=new Date(start.getFullYear(),start.getMonth()+i,1),days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+    let g=["Su","Mo","Tu","We","Th","Fr","Sa"].map(x=>`<span class="dw">${x}</span>`).join("")+"<span></span>".repeat(m.getDay());
+    for(let d=1;d<=days;d++){
+      const dt=new Date(m.getFullYear(),m.getMonth(),d),k=iso(dt),past=dt<today,bk=booked.has(k);
+      g+=`<button type="button" class="day${past?" past":""}${bk?" bk":""}" data-d="${k}"${past||bk?" disabled":""} aria-label="${MN[m.getMonth()]} ${d}${bk?", booked":""}">${d}</button>`;
+    }
+    h+=`<div class="mo"><h3>${MN[m.getMonth()]} ${m.getFullYear()}</h3><div class="grid">${g}</div></div>`;
+  }
+  $("cal").innerHTML=h;
+  drawSel();
+}
+$("cal").addEventListener("click",ev=>{
+  const b=ev.target.closest(".day[data-d]");if(!b||b.disabled)return;
+  const d=parse(b.dataset.d);
+  if(arr&&dep&&inSeason(d)&&d>=dep&&+dep===+first(d)){dep=next1(d)}           // extend by a whole month
+  else if(arr&&!dep&&d>arr){dep=inSeason(d)?next1(d):d}
+  else if(inSeason(d)){arr=first(d);dep=next1(d)}                             // start a whole month
+  else{arr=d;dep=null}
+  $("arr").value=arr?iso(arr):"";$("dep").value=dep?iso(dep):"";
+  update();
+});
+$("arr").addEventListener("change",()=>{arr=$("arr").value?parse($("arr").value):null;update()});
+$("dep").addEventListener("change",()=>{dep=$("dep").value?parse($("dep").value):null;update()});
+$("arr").min=$("dep").min=iso(today);
+
+$("req").addEventListener("submit",ev=>{
+  ev.preventDefault();
+  const o=$("out");o.style.display="block";
+  const need=[["nm","your name"],["em","your email"]].filter(([id])=>!$(id).value.trim()).map(x=>x[1]);
+  if(!arr||!dep)need.unshift("your dates");
+  if(need.length){o.textContent="Please add "+need.join(" and ")+".";return}
+  if($("est").classList.contains("bad")){o.textContent="Please choose dates that are open and at least "+CONFIG.minNights+" nights.";return}
+  const f=d=>d.toLocaleDateString("en-US",{weekday:"short",month:"long",day:"numeric",year:"numeric"});
+  const body=[`Booking request: Vero Beach Pool Cottage`,``,`Arrival: ${f(arr)}`,`Departure: ${f(dep)}`,$("est").textContent,``,`Name: ${$("nm").value}`,`Email: ${$("em").value}`,`Phone: ${$("ph").value}`,`Guests: ${$("gu").value}`,`Pets: ${$("pe").value}`,`Home city and state: ${$("ho").value}`,``,`Message: ${$("ms").value}`].join("\n");
+  if(CONFIG.email){
+    const href=`mailto:${CONFIG.email}?subject=${encodeURIComponent("Booking request "+iso(arr)+" to "+iso(dep))}&body=${encodeURIComponent(body)}`;
+    o.innerHTML="";
+    const p=document.createElement("p");p.textContent=`Your email app should open with this request. If it doesn't, copy the text below and email it to ${CONFIG.email}.`;
+    const a=document.createElement("a");a.className="btn";a.href=href;a.textContent="Open email";
+    const pre=document.createElement("div");pre.textContent=body;pre.style.marginTop="12px";
+    o.append(p,a,pre);location.href=href;
+  }else{
+    o.textContent="Preview only: the booking inbox isn't connected yet, so nothing was sent. This is the request the owner would receive:\n\n"+body;
+  }
+});
+
+drawCal();
+fetch("availability.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j)return;
+  for(const[a,b]of j.booked||[])for(let x=parse(a),e=parse(b);x<e;x.setDate(x.getDate()+1))booked.add(iso(x));
+  $("calnote").textContent=j.updated?`Calendar last synced with Airbnb ${new Date(j.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}.`:"";
+  drawCal();update();
+}).catch(()=>{$("calnote").textContent="The calendar couldn't load just now. Send a request and we'll confirm your dates."});
+}
+</script>
+</body>
+</html>
