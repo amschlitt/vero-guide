@@ -34,7 +34,7 @@
 {"@type":"Question","name":"Is the pool private?","acceptedAnswer":{"@type":"Answer","text":"Yes. The heated pool is in the cottage's own fenced backyard and is only for your group."}},
 {"@type":"Question","name":"How far is the beach?","acceptedAnswer":{"@type":"Answer","text":"South Beach Park is 2.2 miles away, about five minutes by car. It is one of the beaches on Orchid Island, the barrier island that holds Vero Beach's oceanfront."}},
 {"@type":"Question","name":"Is the cottage on Orchid Island?","acceptedAnswer":{"@type":"Answer","text":"No. It is on the Vero Beach mainland, a short drive from the Orchid Island beaches, with Publix, pharmacies and restaurants within a mile."}},
-{"@type":"Question","name":"What is the minimum stay?","acceptedAnswer":{"@type":"Answer","text":"From January to April the cottage is rented by the calendar month: arrive on the 1st and stay through the last day of the month. At other times, stays are 30 nights or longer."}},
+{"@type":"Question","name":"What is the minimum stay?","acceptedAnswer":{"@type":"Answer","text":"From January to April the cottage is rented by the calendar month: arrive on the 1st and stay through the last day of the month. February can be booked on its own, Feb 1 to Mar 1. At other times, stays are 30 nights or longer."}},
 {"@type":"Question","name":"Are pets allowed?","acceptedAnswer":{"@type":"Answer","text":"Yes, with approval: up to two small dogs or one medium dog, with a $150 pet fee per 14 days."}},
 {"@type":"Question","name":"Is tax included in the rate?","acceptedAnswer":{"@type":"Answer","text":"No. Florida sales tax and Indian River County tourist tax, 12% in total, are added to stays of six months or less."}}]}
 </script>
@@ -230,7 +230,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <details><summary>Is the pool private?</summary><p>Yes. The heated pool is in the cottage's own fenced backyard and is only for your group.</p></details>
 <details><summary>How far is the beach?</summary><p>South Beach Park is 2.2 miles away, about five minutes by car. It is one of the beaches on Orchid Island, the barrier island that holds Vero Beach's oceanfront, along with the shops and restaurants of Ocean Drive.</p></details>
 <details><summary>Is the cottage on Orchid Island?</summary><p>No. It is on the Vero Beach mainland, a short drive from the Orchid Island beaches, with Publix, pharmacies and restaurants within a mile.</p></details>
-<details><summary>What is the minimum stay?</summary><p>From January to April the cottage is rented by the calendar month: arrive on the 1st and stay through the last day of the month, checking out on the 1st of the next month. Book one month or the whole season. At other times, stays are 30 nights or longer.</p></details>
+<details><summary>What is the minimum stay?</summary><p>From January to April the cottage is rented by the calendar month: arrive on the 1st and stay through the last day of the month, checking out on the 1st of the next month. Book one month or the whole season; February can be booked on its own, Feb 1 to Mar 1. At other times, stays are 30 nights or longer.</p></details>
 <details><summary>Is this calendar up to date?</summary><p>Booked nights are blocked on this calendar, and we confirm every request against our booking calendar before anything is charged.</p></details>
 <details><summary>Is tax included in the rate?</summary><p>No. Florida sales tax and Indian River County tourist tax, 12% in total, are added to stays of six months or less.</p></details>
 <details><summary>Is the rental licensed?</summary><p>Yes. Florida vacation rental license DWE4101952, which you can look up at MyFloridaLicense.com.</p></details>
@@ -250,7 +250,7 @@ const CONFIG={
   email:["amschlitt","gmail.com"].join("@"), // booking inbox, split so address scrapers miss it
   minNights:30,
   season:[1,2,3,4],               // months rented only as whole calendar months
-  febAlone:false,                 // February alone is 28 nights; false = book it with January or March
+  febAlone:true,                  // February alone is 28 nights; true = February can be booked on its own (Feb 1 to Mar 1)
   rates:{1:4500,2:5200,3:5200,4:4500}, // month number: price for a full month
   taxRate:0.12
 };
