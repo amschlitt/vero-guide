@@ -33,7 +33,8 @@ def ranges(ics):
 def main():
     urls = [u.strip() for u in os.environ.get("CALENDAR_URLS", "").split(",") if u.strip()]
     if not urls:
-        sys.exit("CALENDAR_URLS is empty")
+        print("CALENDAR_URLS secret not set yet; nothing to sync")
+        return
     today = dt.date.today().strftime("%Y%m%d")
     out = set()
     for u in urls:
