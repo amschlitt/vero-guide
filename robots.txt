@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# Guest welcome book: for staying guests only, kept out of search results
+Disallow: /welcome/
+Disallow: /how-to/
+
+Sitemap: https://veropoolhouse.com/sitemap.xml
