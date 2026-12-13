@@ -1,4 +1,4 @@
-name: Sync Airbnb calendar
+name: Sync booking calendar
 on:
   schedule:
     - cron: "17 */3 * * *"   # every 3 hours
