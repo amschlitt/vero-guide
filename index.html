@@ -90,6 +90,8 @@ nav a.cta{background:var(--tc);padding:8px 16px;border-radius:999px;opacity:1}
 .rate span:last-child{text-align:right;font-family:Outfit,sans-serif;font-size:20px}
 .book{background:var(--deep);color:#fff}
 .book .lead{color:#cfe9e8}
+.scam{display:block;max-width:62ch;margin:18px 0 22px;padding:14px 16px;border:1px solid #f2c14e;border-left-width:5px;border-radius:10px;background:rgba(242,193,78,.12);color:#fdf3d6;font-size:16px;line-height:1.5}
+.scam strong{color:#ffd86b}
 .cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
 .mo{background:var(--panel);color:var(--ink);border-radius:12px;padding:14px}
 .mo h3{font-size:17px;margin-bottom:8px}
@@ -196,6 +198,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <div class="in">
 <h2>Check dates and request your stay</h2>
 <p class="lead">Booked nights are crossed out on this calendar. For February to April, tap a month to book it whole, and tap a later month to add it. For January and other dates, pick your arrival and departure. Then send a request. We'll reply to confirm your dates, and nothing is charged until we do.</p>
+<aside class="scam" role="note" aria-label="Booking scam warning"><strong>Watch out for booking scams.</strong> We will never ask you to confirm, verify or re-enter your card details by WhatsApp, text, email or a link. If you get a message like that, even one that names your dates or booking, don't click the link or pay anything, report the sender, and contact us through this site. If you already entered card details, call your card company right away.</aside>
 <div class="cal" id="cal" aria-label="Availability calendar"></div>
 <div class="legend"><span>Open</span><span class="l2">Booked</span><span class="l3">Your dates</span></div>
 <p id="calnote"></p>
