@@ -1,4 +1,4 @@
-"""Turn the Airbnb (and later Vrbo) calendar export into availability.json.
+"""Turn the OwnerRez calendar export (which carries Airbnb and Vrbo bookings) into availability.json.
 
 Reads one or more iCal links from the CALENDAR_URLS environment variable
 (comma separated, kept as a GitHub secret because each link carries a private
@@ -43,7 +43,7 @@ def main():
                 out.add((f"{s[:4]}-{s[4:6]}-{s[6:]}", f"{e[:4]}-{e[4:6]}-{e[6:]}"))
     data = {
         "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
-        "source": "Airbnb calendar export",
+        "source": "booking calendar export",
         "booked": sorted(out),
     }
     with open(OUT, "w") as f:
