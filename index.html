@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vero Beach pool cottage</title>
+<title>The Sage Palm &amp; Swim | Vero Beach pool cottage</title>
 <meta name="claude:search" content="A one-page vacation rental website for a two-bedroom cottage with a private heated pool in a fenced backyard. Visitors read about the home, see monthly winter rates, check open dates on a calendar and send a booking request. Bright pool-blue and terracotta design with a large backyard photo, like a direct-booking rental site.">
 <meta name="description" content="Vero Beach, FL pool cottage for snowbirds: private heated pool in a fenced backyard, 2 bedrooms, sleeps 4, 2.2 miles to South Beach. Monthly winter rentals. Check dates and book direct.">
 <link rel="canonical" href="https://veropoolhouse.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Vero Beach cottage with a private heated pool">
+<meta property="og:title" content="The Sage Palm &amp; Swim: Vero Beach cottage with a private heated pool">
 <meta property="og:description" content="Fenced backyard, private heated pool, two bedrooms, 2.2 miles to the beach. Monthly snowbird stays in Vero Beach, Florida.">
 <meta property="og:image" content="https://veropoolhouse.com/pool.jpg">
 <meta property="og:url" content="https://veropoolhouse.com/">
@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"VacationRental",
-"name":"Vero Beach cottage with a private heated pool",
+"name":"The Sage Palm & Swim","alternateName":"Vero Beach cottage with a private heated pool",
 "description":"Two-bedroom, one-bathroom cottage in Vero Beach, Florida with a private heated pool in a fenced backyard, BBQ grill and fire pit. Sleeps 4. 2.2 miles to South Beach Park. Monthly winter stays for snowbirds.",
 "url":"https://veropoolhouse.com/",
 "image":["https://veropoolhouse.com/pool.jpg"],
@@ -120,11 +120,12 @@ details p{margin:8px 0 0;color:var(--mut)}
 footer{background:var(--deep);color:#cfe9e8;font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.kicker{font-family:Outfit,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:light-dark(#0b5d66,#3fc9d1);margin:0 0 6px;font-size:15px}
 </style>
 </head>
 <body>
 <nav aria-label="Main">
-<b>Vero Beach Pool Cottage</b>
+<b>The Sage Palm &amp; Swim</b>
 <a href="#backyard">Backyard</a><a href="#home">Inside</a><a href="#rates">Rates</a><a href="#faq">FAQ</a><a class="cta" href="#dates">Check dates</a>
 </nav>
 
@@ -132,6 +133,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <div class="in">
 <figure><img src="pool.jpg" width="960" height="720" alt="Private heated pool with brick coping, two lounge chairs under an umbrella, palm trees and a fenced green lawn in the cottage's backyard"><figcaption>Your own backyard and heated pool</figcaption></figure>
 <div class="txt">
+<p class="kicker">The Sage Palm &amp; Swim</p>
 <h1>Vero Beach cottage with a private heated pool</h1>
 <p>Spend the winter in charming Vero Beach, Florida, where afternoons from January through March usually reach the 70s. Your cottage has a fully fenced backyard with a private heated pool, palms and a fire pit. Two bedrooms sleep up to four, with fast Wi-Fi and a real workspace, and South Beach is 2.2 miles away. We rent the whole cottage to one household at a time, by the month.</p>
 <ul class="facts"><li>Private heated pool</li><li>2 queen bedrooms</li><li>1 bath</li><li>Sleeps 4</li><li>Monthly stays</li><li>Pets welcome</li></ul>
@@ -254,7 +256,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 
 <footer class="band">
 <div class="in">
-<span>Vero Beach Pool Cottage · Vero Beach, Florida 32960 · Florida vacation rental license DWE4101952</span>
+<span>The Sage Palm &amp; Swim · Vero Beach, Florida 32960 · Florida vacation rental license DWE4101952</span>
 <span>The exact address is sent with your booking confirmation.</span>
 </div>
 </footer>
@@ -363,7 +365,7 @@ $("req").addEventListener("submit",ev=>{
   if(need.length){o.textContent="Please add "+need.join(" and ")+".";return}
   if($("est").classList.contains("bad")){o.textContent="Please choose dates that are open and at least "+CONFIG.minNights+" nights.";return}
   const f=d=>d.toLocaleDateString("en-US",{weekday:"short",month:"long",day:"numeric",year:"numeric"});
-  const body=[`Booking request: Vero Beach Pool Cottage`,``,`Arrival: ${f(arr)}`,`Departure: ${f(dep)}`,$("est").textContent,``,`Name: ${$("nm").value}`,`Email: ${$("em").value}`,`Phone: ${$("ph").value}`,`Guests: ${$("gu").value}`,`Pets: ${$("pe").value}`,`Home city and state: ${$("ho").value}`,``,`Message: ${$("ms").value}`].join("\n");
+  const body=[`Booking request: The Sage Palm & Swim, Vero Beach`,``,`Arrival: ${f(arr)}`,`Departure: ${f(dep)}`,$("est").textContent,``,`Name: ${$("nm").value}`,`Email: ${$("em").value}`,`Phone: ${$("ph").value}`,`Guests: ${$("gu").value}`,`Pets: ${$("pe").value}`,`Home city and state: ${$("ho").value}`,``,`Message: ${$("ms").value}`].join("\n");
   if(CONFIG.email){
     const href=`mailto:${CONFIG.email}?subject=${encodeURIComponent("Booking request "+iso(arr)+" to "+iso(dep))}&body=${encodeURIComponent(body)}`;
     o.innerHTML="";
