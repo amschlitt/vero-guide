@@ -184,7 +184,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <div class="in two">
 <div>
 <h2>Snowbird season rates</h2>
-<p class="lead">February through April we rent by the calendar month: arrive on the 1st and check out on the 1st of the next month. January is open to any length of stay that checks out by February 1: the January rate below is for the whole month, and shorter stays are $215 a night, $230 on Fridays and Saturdays, plus a $150 cleaning fee per stay. Book one month or the whole season. Monthly rates include cleaning and utilities. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
+<p class="lead">February through April we rent by the calendar month: arrive on the 1st and check out on the 1st of the next month. January is open to any length of stay that checks out by February 1: the January rate below is for the whole month, and shorter stays are $150 a night, $175 on Fridays and Saturdays, plus a $150 cleaning fee per stay. Book one month or the whole season. Monthly rates include cleaning and utilities. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
 <p class="small">Spring, summer and fall dates: send a request and we will quote you.</p>
 </div>
 <div>
@@ -271,7 +271,7 @@ const CONFIG={
   minNights:30,
   season:[1,2,3,4],               // winter months with monthly rates
   flex:[1],                       // winter months open to any stay length, as long as the guest checks out by the 1st of the next month
-  flexNightly:{weekday:215,weekend:230}, // nightly rate for shorter stays in a flex month; weekend = Friday and Saturday nights (matches OwnerRez)
+  flexNightly:{weekday:150,weekend:175}, // nightly rate for shorter stays in a flex month; weekend = Friday and Saturday nights (matches OwnerRez)
   cleaningFee:150,                // per stay, added to shorter flex-month stays; monthly rates already include cleaning
   febAlone:true,                  // February alone is 28 nights; true = February can be booked on its own (Feb 1 to Mar 1)
   rates:{1:4500,2:5200,3:5200,4:4500}, // month number: price for a full month
@@ -333,7 +333,7 @@ function update(){
   let nightly=0;
   if(partFlex(arr,dep)){for(let x=new Date(arr);x<dep;x.setDate(x.getDate()+1))nightly+=[5,6].includes(x.getDay())?CONFIG.flexNightly.weekend:CONFIG.flexNightly.weekday;nightly+=CONFIG.cleaningFee}
   e.textContent=partFlex(arr,dep)
-    ?`${n} night${n===1?"":"s"} · about ${money(nightly)} plus ${money(nightly*CONFIG.taxRate)} tax, ${money(nightly*(1+CONFIG.taxRate))} in total. Shorter January stays are $215 a night, $230 on Fridays and Saturdays, plus a $150 cleaning fee.`
+    ?`${n} night${n===1?"":"s"} · about ${money(nightly)} plus ${money(nightly*CONFIG.taxRate)} tax, ${money(nightly*(1+CONFIG.taxRate))} in total. Shorter January stays are $150 a night, $175 on Fridays and Saturdays, plus a $150 cleaning fee.`
     :quote
     ?`${n} nights. Some of these dates are outside January to April, so we'll send you a quote.`
     :`${n} nights · about ${money(total)} plus ${money(total*CONFIG.taxRate)} tax, ${money(total*(1+CONFIG.taxRate))} in total.`;
