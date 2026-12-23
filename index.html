@@ -217,12 +217,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <div class="in two">
 <div>
 <h2>Snowbird season rates</h2>
-<p class="lead">February and March are $190 a night, and January and April are $175 a night. February through April we rent by the calendar month: arrive on the 1st and check out on the 1st of the next month. January is open to any length of stay that checks out by February 1. A $150 cleaning fee is added once per stay, and utilities are included. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
-<p class="small">December and May through July: $175 a night for stays of 30 nights or longer, plus a $150 cleaning fee. August to November: send a request and we will quote you.</p>
+<p class="lead">February and March are $190 a night, and January and April are $175 a night. February through April we rent by the calendar month: arrive on the 1st and check out on the 1st of the next month. January is open to any length of stay that checks out by February 1. Stays of 28 nights or more get 15% off the nightly rate. A $150 cleaning fee is added once per stay, and utilities are included. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
+<p class="small">December and May through July: $175 a night for stays of 30 nights or longer, less the 15% long-stay discount, plus a $150 cleaning fee. August to November: send a request and we will quote you.</p>
 </div>
 <div>
 <div class="rates" id="ratebars"></div>
-<p class="small">Full-month price for the whole cottage, before tax and the $150 cleaning fee.</p>
+<p class="small">Full-month price for the whole cottage with the 15% long-stay discount, before tax and the $150 cleaning fee.</p>
 </div>
 </div>
 </section>
@@ -307,6 +307,7 @@ const CONFIG={
   nightly:175,                    // per night in December and May to July (matches OwnerRez)
   nightlyMonths:[12,5,6,7],       // other months priced by the night; August to November is quoted
   cleaningFee:150,                // per stay, added once to every stay
+  longStay:28, longStayOff:0.15,  // 15% off the nightly rent for stays of 28 nights or more (not the cleaning fee)
   febAlone:true,                  // February alone is 28 nights; true = February can be booked on its own (Feb 1 to Mar 1)
   rates:{1:175,2:190,3:190,4:175}, // winter month number: price per night (matches OwnerRez); shown as full-month totals
   taxRate:0.12
@@ -321,7 +322,7 @@ const today=new Date();today.setHours(0,0,0,0);
 let booked=new Set(),arr=null,dep=null;
 
 const sy=today.getMonth()>=4?today.getFullYear()+1:today.getFullYear();   // the coming January to April season
-const full=Object.entries(CONFIG.rates).map(([m,v])=>[m,v,v*new Date(sy,m,0).getDate()]);
+const full=Object.entries(CONFIG.rates).map(([m,v])=>[m,v,Math.round(v*new Date(sy,m,0).getDate()*(1-CONFIG.longStayOff))]);
 const top=Math.max(...full.map(f=>f[2]));
 $("ratebars").innerHTML=full.map(([m,v,t])=>`<div class="rate${t===top?" peak":""}"><span>${MN[m-1]}</span><i style="width:${Math.round(t/top*100)}%"></i><span>${money(t)}</span></div>`).join("");
 
@@ -331,8 +332,9 @@ function estimate(a,d){
     const m=x.getMonth()+1,r=CONFIG.rates[m]||(CONFIG.nightlyMonths.includes(m)?CONFIG.nightly:0);
     if(r)total+=r;else quote=true;
   }
-  total+=CONFIG.cleaningFee;
-  return{total,quote};
+  const n=Math.round((d-a)/864e5),off=n>=CONFIG.longStay?Math.round(total*CONFIG.longStayOff):0;
+  total+=CONFIG.cleaningFee-off;
+  return{total,quote,off};
 }
 function clash(a,d){for(let x=new Date(a);x<d;x.setDate(x.getDate()+1))if(booked.has(iso(x)))return iso(x);return null}
 
@@ -365,10 +367,10 @@ function update(){
   const rule=seasonRule(arr,dep);
   if(rule){e.className="full bad";e.textContent=rule;drawSel();return}
   if(n<CONFIG.minNights&&!feb(arr,dep)&&!flexOnly(arr,dep)){e.className="full bad";e.textContent=`That's ${n} nights. Stays are ${CONFIG.minNights} nights or longer.`;drawSel();return}
-  const{total,quote}=estimate(arr,dep);
+  const{total,quote,off}=estimate(arr,dep);
   e.textContent=quote
     ?`${n} nights. Some of these dates are in August to November, so we'll send you a quote.`
-    :`${n} night${n===1?"":"s"} · about ${money(total)} plus ${money(total*CONFIG.taxRate)} tax, ${money(total*(1+CONFIG.taxRate))} in total, including the $${CONFIG.cleaningFee} cleaning fee.`;
+    :`${n} night${n===1?"":"s"} · about ${money(total)} plus ${money(total*CONFIG.taxRate)} tax, ${money(total*(1+CONFIG.taxRate))} in total, including the $${CONFIG.cleaningFee} cleaning fee${off?` and ${money(off)} off for a stay of ${CONFIG.longStay} nights or more`:""}.`;
   drawSel();
 }
 function drawSel(){
