@@ -37,7 +37,7 @@
 {"@type":"Question","name":"What is the minimum stay?","acceptedAnswer":{"@type":"Answer","text":"January is open to stays of any length that check out by February 1. February to April are rented by the calendar month: arrive on the 1st and check out on the 1st of the next month. February can be booked on its own, Feb 1 to Mar 1. At other times, stays are 30 nights or longer."}},
 {"@type":"Question","name":"Can I work from the cottage?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is 1 Gig Xfinity internet, a dedicated workspace, charging stations, and a computer monitor in the closet that you can set up at the desk."}},
 {"@type":"Question","name":"What should I bring?","acceptedAnswer":{"@type":"Answer","text":"Your clothes, your food and drinks, and your streaming logins. The cottage is cleaned and sanitized before you arrive, and we provide all-cotton linens, bath and pool towels, shampoo, conditioner and body wash, a starter supply of toilet paper, salt, pepper and cooking oil, and a kitchen stocked with pots, pans, utensils and bakeware. Starter supplies are stocked as well: coffee and filters, dish soap, dishwasher pods, sponges, paper towels, trash bags, laundry detergent, cleaning spray and hand soap. A coffee bar, washer and dryer, hair dryer and beach setup are here too."}},
-{"@type":"Question","name":"Are pets allowed?","acceptedAnswer":{"@type":"Answer","text":"Yes, with approval: up to two dogs, with a pet fee of $150 per pet, per stay."}},
+{"@type":"Question","name":"Are pets allowed?","acceptedAnswer":{"@type":"Answer","text":"Yes, with approval: one dog is welcome, with a $150 pet fee per stay."}},
 {"@type":"Question","name":"Can the cottage be cleaned during my stay?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mid-stay cleaning can be arranged. Mention it in your request and we will set it up."}},
 {"@type":"Question","name":"Are utilities included?","acceptedAnswer":{"@type":"Answer","text":"Yes. Electric, water and internet are included in the rate."}},
 {"@type":"Question","name":"Is tax included in the rate?","acceptedAnswer":{"@type":"Answer","text":"No. Florida sales tax and Indian River County tourist tax, 12% in total, are added to stays of six months or less."}}]}
@@ -244,7 +244,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <label>Email<input id="em" type="email" autocomplete="email" required></label>
 <label>Phone<input id="ph" type="tel" autocomplete="tel"></label>
 <label>Guests<select id="gu"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
-<label>Pets<select id="pe"><option>No pets</option><option>1 dog</option><option>2 dogs</option></select></label>
+<label>Pets<select id="pe"><option>No pets</option><option>1 dog</option></select></label>
 <label>Your home city and state<input id="ho" autocomplete="address-level2" placeholder="Where you live the rest of the year"></label>
 <label class="full">Anything we should know?<textarea id="ms" rows="3" placeholder="Who is coming, what brings you to Vero Beach"></textarea></label>
 <div class="full"><button class="btn" type="submit">Send booking request</button></div>
@@ -261,14 +261,14 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <ul class="rules">
 <li>Up to four guests. The renter must be 21 or older.</li>
 <li>Monthly guests sign a short vacation rental agreement before arrival.</li>
-<li>Pets welcome with approval: up to two dogs, with a pet fee of $150 per pet, per stay.</li>
+<li>Pets welcome with approval: one dog, with a $150 pet fee per stay.</li>
 <li>No smoking of any kind indoors, and no parties or events.</li>
 <li>Quiet hours 10 pm to 8 am. Our neighbors live here year-round.</li>
 <li>Children must be watched by an adult at all times near the pool, and the pool has no lifeguard. A door alarm (Instapark) can be turned on when children are staying, to sound if a door toward the pool opens. It is a backup only and is not a substitute for supervision.</li>
 <li>A pool service visits weekly and needs backyard access.</li>
 <li>Please treat the cottage as you would your own home, and leave it as tidy as you found it for the next guests.</li>
 <li>The smart TVs use your own streaming logins. Please sign out of each app before you check out.</li>
-<li>The only camera is a Ring doorbell camera at the front door. There are no cameras inside.</li><li>We take a time-stamped video of the whole house before and after every stay, while it's empty.</li><li>Your request is not a booking. Your stay is confirmed only once the rental agreement is signed and payment is received.</li><li>Guests are responsible for any damage during their stay, including damage caused by their dogs.</li><li>The pool and fire pit are used at your own risk. No diving, no glass near the pool, and no one swims alone. Never leave the fire pit burning unattended.</li><li>We are not responsible for lost, stolen or left-behind belongings, including anything kept in the safe.</li><li>If a named storm or a mandatory evacuation order affects your dates, the terms of your rental agreement apply. We recommend travel insurance.</li><li>Photos and details on this site are accurate to the best of our knowledge and may change.</li>
+<li>The only camera is a Ring doorbell camera at the front door. There are no cameras inside.</li><li>We take a time-stamped video of the whole house before and after every stay, while it's empty.</li><li>Your request is not a booking. Your stay is confirmed only once the rental agreement is signed and payment is received.</li><li>Guests are responsible for any damage during their stay, including damage caused by their dog.</li><li>The pool and fire pit are used at your own risk. No diving, no glass near the pool, and no one swims alone. Never leave the fire pit burning unattended.</li><li>We are not responsible for lost, stolen or left-behind belongings, including anything kept in the safe.</li><li>If a named storm or a mandatory evacuation order affects your dates, the terms of your rental agreement apply. We recommend travel insurance.</li><li>Photos and details on this site are accurate to the best of our knowledge and may change.</li>
 </ul>
 </div>
 </section>
@@ -307,7 +307,7 @@ const CONFIG={
   nightly:175,                    // per night in December and May to July (matches OwnerRez)
   nightlyMonths:[12,5,6,7],       // other months priced by the night; August to November is quoted
   cleaningFee:150,                // per stay, added once to every stay
-  petFee:150,                     // per pet, per stay
+  petFee:150,                     // one dog, per stay
   longStay:28, longStayOff:0.15,  // 15% off the nightly rent for stays of 28 nights or more (not the cleaning fee)
   febAlone:true,                  // February alone is 28 nights; true = February can be booked on its own (Feb 1 to Mar 1)
   rates:{1:175,2:190,3:190,4:175}, // winter month number: price per night (matches OwnerRez); shown as full-month totals
