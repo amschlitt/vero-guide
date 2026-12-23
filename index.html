@@ -217,12 +217,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <div class="in two">
 <div>
 <h2>Snowbird season rates</h2>
-<p class="lead">February through April we rent by the calendar month: arrive on the 1st and check out on the 1st of the next month. January is open to any length of stay that checks out by February 1: the January rate below is for the whole month, and shorter stays are $175 a night plus a $150 cleaning fee per stay. Book one month or the whole season. Monthly rates include cleaning and utilities. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
+<p class="lead">February through April we rent by the calendar month: arrive on the 1st and check out on the 1st of the next month. January is open to any length of stay that checks out by February 1: the January rate below is for the whole month, and shorter stays are $175 a night plus a $150 cleaning fee per stay. Book one month or the whole season. February and March are $190 a night, which comes to $5,320 for February and $5,890 for March, plus the $150 cleaning fee. The January and April monthly rates include cleaning, and every rate includes utilities. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
 <p class="small">December and May through July: $175 a night for stays of 30 nights or longer, plus a $150 cleaning fee. August to November: send a request and we will quote you.</p>
 </div>
 <div>
 <div class="rates" id="ratebars"></div>
-<p class="small">Price per month for the whole cottage, before tax.</p>
+<p class="small">Price per month for the whole cottage, before tax. February and March add a $150 cleaning fee.</p>
 </div>
 </div>
 </section>
@@ -308,7 +308,8 @@ const CONFIG={
   nightlyMonths:[12,5,6,7],       // months priced by the night; August to November is quoted
   cleaningFee:150,                // per stay, added when any night is priced by the night; monthly rates already include cleaning
   febAlone:true,                  // February alone is 28 nights; true = February can be booked on its own (Feb 1 to Mar 1)
-  rates:{1:4500,2:5200,3:5200,4:4500}, // month number: price for a full month
+  rates:{1:4500,2:5320,3:5890,4:4500}, // month number: price for a full month (Feb and Mar are $190 a night x nights, matching OwnerRez)
+  cleanMonths:[2,3],              // months whose monthly price does not include cleaning; the cleaning fee is added once per stay
   taxRate:0.12
 };
 const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -332,7 +333,9 @@ function estimate(a,d){
     if(CONFIG.nightlyMonths.includes(m)||CONFIG.flex.includes(m)){total+=CONFIG.nightly;byNight=true;continue}
     quote=true;
   }
-  if(byNight)total+=CONFIG.cleaningFee;
+  let clean=byNight;
+  for(let x=new Date(a);x<d;x.setDate(x.getDate()+1))if(CONFIG.cleanMonths.includes(x.getMonth()+1))clean=true;
+  if(clean)total+=CONFIG.cleaningFee;
   return{total,quote,byNight};
 }
 function clash(a,d){for(let x=new Date(a);x<d;x.setDate(x.getDate()+1))if(booked.has(iso(x)))return iso(x);return null}
