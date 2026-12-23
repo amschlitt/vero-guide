@@ -437,8 +437,8 @@ fetch("availability.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j
   $("calnote").textContent=j.updated?`Calendar last synced ${new Date(j.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}.`:"";
   drawCal();update();
 }).catch(()=>{$("calnote").textContent="The calendar couldn't load just now. Send a request and we'll confirm your dates."});
-}
 $("pe").addEventListener("change",update);
+}
 </script>
 <div id="lbox" role="dialog" aria-modal="true" aria-label="Photo gallery"><button type="button" class="x" aria-label="Close gallery">&times;</button><button type="button" class="pv" aria-label="Previous photo">&#8249;</button><img alt=""><p></p><button type="button" class="nx" aria-label="Next photo">&#8250;</button></div>
 <script>
