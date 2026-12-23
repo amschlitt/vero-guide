@@ -217,8 +217,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <div class="in two">
 <div>
 <h2>Snowbird season rates</h2>
-<p class="lead">February through April we rent by the calendar month: arrive on the 1st and check out on the 1st of the next month. January is open to any length of stay that checks out by February 1: the January rate below is for the whole month, and shorter stays are $150 a night, $175 on Fridays and Saturdays, plus a $150 cleaning fee per stay. Book one month or the whole season. Monthly rates include cleaning and utilities. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
-<p class="small">Spring, summer and fall dates: send a request and we will quote you.</p>
+<p class="lead">February through April we rent by the calendar month: arrive on the 1st and check out on the 1st of the next month. January is open to any length of stay that checks out by February 1: the January rate below is for the whole month, and shorter stays are $175 a night plus a $150 cleaning fee per stay. Book one month or the whole season. Monthly rates include cleaning and utilities. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
+<p class="small">December and May through July: $175 a night for stays of 30 nights or longer, plus a $150 cleaning fee. August to November: send a request and we will quote you.</p>
 </div>
 <div>
 <div class="rates" id="ratebars"></div>
@@ -304,8 +304,9 @@ const CONFIG={
   minNights:30,
   season:[1,2,3,4],               // winter months with monthly rates
   flex:[1],                       // winter months open to any stay length, as long as the guest checks out by the 1st of the next month
-  flexNightly:{weekday:150,weekend:175}, // nightly rate for shorter stays in a flex month; weekend = Friday and Saturday nights (matches OwnerRez)
-  cleaningFee:150,                // per stay, added to shorter flex-month stays; monthly rates already include cleaning
+  nightly:175,                    // per night, every night: shorter January stays, and December and May to July (matches OwnerRez)
+  nightlyMonths:[12,5,6,7],       // months priced by the night; August to November is quoted
+  cleaningFee:150,                // per stay, added when any night is priced by the night; monthly rates already include cleaning
   febAlone:true,                  // February alone is 28 nights; true = February can be booked on its own (Feb 1 to Mar 1)
   rates:{1:4500,2:5200,3:5200,4:4500}, // month number: price for a full month
   taxRate:0.12
@@ -323,13 +324,16 @@ const top=Math.max(...Object.values(CONFIG.rates));
 $("ratebars").innerHTML=Object.entries(CONFIG.rates).map(([m,v])=>`<div class="rate${v===top?" peak":""}"><span>${MN[m-1]}</span><i style="width:${Math.round(v/top*100)}%"></i><span>${money(v)}</span></div>`).join("");
 
 function estimate(a,d){
-  let total=0,quote=false;
+  let total=0,quote=false,byNight=false;
+  const pf=partFlex(a,d);
   for(let x=new Date(a);x<d;x.setDate(x.getDate()+1)){
-    const r=CONFIG.rates[x.getMonth()+1];
-    if(!r){quote=true;continue}
-    total+=r/new Date(x.getFullYear(),x.getMonth()+1,0).getDate();
+    const m=x.getMonth()+1,r=CONFIG.rates[m];
+    if(r&&!(pf&&CONFIG.flex.includes(m))){total+=r/new Date(x.getFullYear(),m,0).getDate();continue}
+    if(CONFIG.nightlyMonths.includes(m)||CONFIG.flex.includes(m)){total+=CONFIG.nightly;byNight=true;continue}
+    quote=true;
   }
-  return{total,quote};
+  if(byNight)total+=CONFIG.cleaningFee;
+  return{total,quote,byNight};
 }
 function clash(a,d){for(let x=new Date(a);x<d;x.setDate(x.getDate()+1))if(booked.has(iso(x)))return iso(x);return null}
 
@@ -362,14 +366,10 @@ function update(){
   const rule=seasonRule(arr,dep);
   if(rule){e.className="full bad";e.textContent=rule;drawSel();return}
   if(n<CONFIG.minNights&&!feb(arr,dep)&&!flexOnly(arr,dep)){e.className="full bad";e.textContent=`That's ${n} nights. Stays are ${CONFIG.minNights} nights or longer.`;drawSel();return}
-  const{total,quote}=estimate(arr,dep);
-  let nightly=0;
-  if(partFlex(arr,dep)){for(let x=new Date(arr);x<dep;x.setDate(x.getDate()+1))nightly+=[5,6].includes(x.getDay())?CONFIG.flexNightly.weekend:CONFIG.flexNightly.weekday;nightly+=CONFIG.cleaningFee}
-  e.textContent=partFlex(arr,dep)
-    ?`${n} night${n===1?"":"s"} · about ${money(nightly)} plus ${money(nightly*CONFIG.taxRate)} tax, ${money(nightly*(1+CONFIG.taxRate))} in total. Shorter January stays are $150 a night, $175 on Fridays and Saturdays, plus a $150 cleaning fee.`
-    :quote
-    ?`${n} nights. Some of these dates are outside January to April, so we'll send you a quote.`
-    :`${n} nights · about ${money(total)} plus ${money(total*CONFIG.taxRate)} tax, ${money(total*(1+CONFIG.taxRate))} in total.`;
+  const{total,quote,byNight}=estimate(arr,dep);
+  e.textContent=quote
+    ?`${n} nights. Some of these dates are in August to November, so we'll send you a quote.`
+    :`${n} night${n===1?"":"s"} · about ${money(total)} plus ${money(total*CONFIG.taxRate)} tax, ${money(total*(1+CONFIG.taxRate))} in total.${byNight?` Nights outside a full winter month are $${CONFIG.nightly}, plus a $${CONFIG.cleaningFee} cleaning fee.`:""}`;
   drawSel();
 }
 function drawSel(){
