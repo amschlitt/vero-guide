@@ -37,7 +37,7 @@
 {"@type":"Question","name":"What is the minimum stay?","acceptedAnswer":{"@type":"Answer","text":"January is open to stays of any length that check out by February 1. February to April are rented by the calendar month: arrive on the 1st and check out on the 1st of the next month. February can be booked on its own, Feb 1 to Mar 1. At other times, stays are 30 nights or longer."}},
 {"@type":"Question","name":"Can I work from the cottage?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is 1 Gig Xfinity internet, a dedicated workspace, charging stations, and a computer monitor in the closet that you can set up at the desk."}},
 {"@type":"Question","name":"What should I bring?","acceptedAnswer":{"@type":"Answer","text":"Your clothes, your food and drinks, and your streaming logins. The cottage is cleaned and sanitized before you arrive, and we provide all-cotton linens, bath and pool towels, shampoo, conditioner and body wash, a starter supply of toilet paper, salt, pepper and cooking oil, and a kitchen stocked with pots, pans, utensils and bakeware. Starter supplies are stocked as well: coffee and filters, dish soap, dishwasher pods, sponges, paper towels, trash bags, laundry detergent, cleaning spray and hand soap. A coffee bar, washer and dryer, hair dryer and beach setup are here too."}},
-{"@type":"Question","name":"Are pets allowed?","acceptedAnswer":{"@type":"Answer","text":"Yes, with approval: up to two dogs, with a $150 pet fee per 14 days."}},
+{"@type":"Question","name":"Are pets allowed?","acceptedAnswer":{"@type":"Answer","text":"Yes, with approval: up to two dogs, with a pet fee of $150 per pet, per stay."}},
 {"@type":"Question","name":"Can the cottage be cleaned during my stay?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mid-stay cleaning can be arranged. Mention it in your request and we will set it up."}},
 {"@type":"Question","name":"Are utilities included?","acceptedAnswer":{"@type":"Answer","text":"Yes. Electric, water and internet are included in the rate."}},
 {"@type":"Question","name":"Is tax included in the rate?","acceptedAnswer":{"@type":"Answer","text":"No. Florida sales tax and Indian River County tourist tax, 12% in total, are added to stays of six months or less."}}]}
@@ -261,7 +261,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <ul class="rules">
 <li>Up to four guests. The renter must be 21 or older.</li>
 <li>Monthly guests sign a short vacation rental agreement before arrival.</li>
-<li>Pets welcome with approval: up to two dogs, $150 pet fee per 14 days.</li>
+<li>Pets welcome with approval: up to two dogs, with a pet fee of $150 per pet, per stay.</li>
 <li>No smoking of any kind indoors, and no parties or events.</li>
 <li>Quiet hours 10 pm to 8 am. Our neighbors live here year-round.</li>
 <li>Children must be watched by an adult at all times near the pool, and the pool has no lifeguard. A door alarm (Instapark) can be turned on when children are staying, to sound if a door toward the pool opens. It is a backup only and is not a substitute for supervision.</li>
@@ -307,6 +307,7 @@ const CONFIG={
   nightly:175,                    // per night in December and May to July (matches OwnerRez)
   nightlyMonths:[12,5,6,7],       // other months priced by the night; August to November is quoted
   cleaningFee:150,                // per stay, added once to every stay
+  petFee:150,                     // per pet, per stay
   longStay:28, longStayOff:0.15,  // 15% off the nightly rent for stays of 28 nights or more (not the cleaning fee)
   febAlone:true,                  // February alone is 28 nights; true = February can be booked on its own (Feb 1 to Mar 1)
   rates:{1:175,2:190,3:190,4:175}, // winter month number: price per night (matches OwnerRez); shown as full-month totals
@@ -367,10 +368,10 @@ function update(){
   const rule=seasonRule(arr,dep);
   if(rule){e.className="full bad";e.textContent=rule;drawSel();return}
   if(n<CONFIG.minNights&&!feb(arr,dep)&&!flexOnly(arr,dep)){e.className="full bad";e.textContent=`That's ${n} nights. Stays are ${CONFIG.minNights} nights or longer.`;drawSel();return}
-  const{total,quote,off}=estimate(arr,dep);
+  const est=estimate(arr,dep),{quote,off}=est,dogs=$("pe").selectedIndex,pet=dogs*CONFIG.petFee,total=est.total+pet;
   e.textContent=quote
     ?`${n} nights. Some of these dates are in August to November, so we'll send you a quote.`
-    :`${n} night${n===1?"":"s"} · about ${money(total)} plus ${money(total*CONFIG.taxRate)} tax, ${money(total*(1+CONFIG.taxRate))} in total, including the $${CONFIG.cleaningFee} cleaning fee${off?` and ${money(off)} off for a stay of ${CONFIG.longStay} nights or more`:""}.`;
+    :`${n} night${n===1?"":"s"} · about ${money(total)} plus ${money(total*CONFIG.taxRate)} tax, ${money(total*(1+CONFIG.taxRate))} in total, including the $${CONFIG.cleaningFee} cleaning fee${pet?` and a ${money(pet)} pet fee`:""}${off?` and ${money(off)} off for a stay of ${CONFIG.longStay} nights or more`:""}.`;
   drawSel();
 }
 function drawSel(){
@@ -437,6 +438,7 @@ fetch("availability.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j
   drawCal();update();
 }).catch(()=>{$("calnote").textContent="The calendar couldn't load just now. Send a request and we'll confirm your dates."});
 }
+$("pe").addEventListener("change",update);
 </script>
 <div id="lbox" role="dialog" aria-modal="true" aria-label="Photo gallery"><button type="button" class="x" aria-label="Close gallery">&times;</button><button type="button" class="pv" aria-label="Previous photo">&#8249;</button><img alt=""><p></p><button type="button" class="nx" aria-label="Next photo">&#8250;</button></div>
 <script>
