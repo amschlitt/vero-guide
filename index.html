@@ -67,6 +67,17 @@ nav a.cta{background:var(--tc);padding:8px 16px;border-radius:999px;opacity:1}
 .hero figcaption{position:absolute;left:16px;bottom:16px;background:rgb(7 31 36/.78);padding:6px 12px;border-radius:8px;font-size:14px}
 .hero .txt{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(28px,4vw,56px) clamp(24px,3vw,48px);display:flex;flex-direction:column;justify-content:center}
 .hero p{font-size:19px;color:#d8efee;margin:0 0 20px}
+.lb{display:block;cursor:zoom-in}
+.hero figure .lb{height:100%}
+#lbox{position:fixed;inset:0;z-index:100;background:rgb(0 0 0/.94);display:none;flex-direction:column;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom}
+#lbox.on{display:flex}
+#lbox img{max-width:100vw;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);object-fit:contain;user-select:none;-webkit-user-drag:none}
+#lbox p{color:#eee;margin:12px 16px 0;font-size:15px;text-align:center}
+#lbox button{position:absolute;background:rgb(255 255 255/.14);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:26px;line-height:1;cursor:pointer}
+#lbox button:hover,#lbox button:focus-visible{background:rgb(255 255 255/.3)}
+#lbox .x{top:max(12px,env(safe-area-inset-top));right:12px}
+#lbox .pv{left:10px;top:50%;transform:translateY(-50%)}
+#lbox .nx{right:10px;top:50%;transform:translateY(-50%)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:28px 0 0}
 .gallery figure{margin:0;border-radius:12px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
 .gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
@@ -137,7 +148,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 
 <header class="hero">
 <div class="in">
-<figure><img src="pool.jpg" width="1600" height="1200" alt="The private pool at sunset, with a palm tree reflected in the water, lounge chairs on the deck and a pink and orange sky over the fenced backyard"><figcaption>Your own backyard and heated pool</figcaption></figure>
+<figure><a class="lb" href="photos/full/pool.jpg"><img src="pool.jpg" width="1600" height="1200" alt="The private pool at sunset, with a palm tree reflected in the water, lounge chairs on the deck and a pink and orange sky over the fenced backyard"></a><figcaption>Your own backyard and heated pool</figcaption></figure>
 <div class="txt">
 <p class="kicker">The Sage Palm &amp; Swim</p>
 <h1>Vero Beach cottage with a private heated pool</h1>
@@ -163,7 +174,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <li><b>Beach setup included</b>Two beach chairs, a cooler, beach towels and an umbrella, plus pool towels.</li>
 </ul>
 </div>
-<div class="in"><div class="gallery" aria-label="Photos of the pool and backyard"><figure><img src="photos/pool-yard.jpg" width="1195" height="896" loading="lazy" decoding="async" alt="Pool with brick coping under a blue sky, with a poolside shed, patio umbrella, lounge chairs, a surfboard and palm trees behind the wood privacy fence"><figcaption>Your private pool and fenced yard</figcaption></figure><figure><img src="photos/pool-dusk.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Pool deck at dusk with chaise lounges, a patio umbrella, a bistro set, palm trees and tropical plants along the fence"><figcaption>Evenings by the pool</figcaption></figure><figure><img src="photos/pool-palm.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Pool and deck with chairs and an umbrella, a tall palm tree and a fenced backyard under a blue sky"><figcaption>Room to swim and lounge</figcaption></figure><figure><img src="photos/pool-cottage.jpg" width="1280" height="913" loading="lazy" decoding="async" alt="Two patio chairs and an umbrella beside the pool, steps from the back of the sage green cottage"><figcaption>Steps from the back door</figcaption></figure></div></div>
+<div class="in"><div class="gallery" aria-label="Photos of the pool and backyard"><figure><a class="lb" href="photos/full/pool-yard.jpg"><img src="photos/pool-yard.jpg" width="1195" height="896" loading="lazy" decoding="async" alt="Pool with brick coping under a blue sky, with a poolside shed, patio umbrella, lounge chairs, a surfboard and palm trees behind the wood privacy fence"></a><figcaption>Your private pool and fenced yard</figcaption></figure><figure><a class="lb" href="photos/full/pool-dusk.jpg"><img src="photos/pool-dusk.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Pool deck at dusk with chaise lounges, a patio umbrella, a bistro set, palm trees and tropical plants along the fence"></a><figcaption>Evenings by the pool</figcaption></figure><figure><a class="lb" href="photos/full/pool-palm.jpg"><img src="photos/pool-palm.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Pool and deck with chairs and an umbrella, a tall palm tree and a fenced backyard under a blue sky"></a><figcaption>Room to swim and lounge</figcaption></figure><figure><a class="lb" href="photos/full/pool-cottage.jpg"><img src="photos/pool-cottage.jpg" width="1280" height="913" loading="lazy" decoding="async" alt="Two patio chairs and an umbrella beside the pool, steps from the back of the sage green cottage"></a><figcaption>Steps from the back door</figcaption></figure></div></div>
 </section>
 
 <section class="band" id="home">
@@ -180,7 +191,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <li><b>Laundry and bath</b>Washer, dryer, iron, laundry detergent and cleaning spray. Bath towels, shampoo, conditioner, body wash, hand soap and a hair dryer in the bathroom.</li>
 <li><b>Easy arrival</b>Self check-in with a door code unique to your stay, central air and heat, free parking for two cars.</li>
 </ul>
-<div class="gallery" aria-label="Photos inside the cottage"><figure><img src="photos/living-room.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Living room with a grey sofa, a teal swivel chair, a leather armchair, a round jute rug and shuttered windows"><figcaption>The living room</figcaption></figure><figure><img src="photos/living-room-sofa.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Grey sofa with throw pillows, a coral-print rug, a floor lamp, palm-leaf art and plantation shutters"><figcaption>A comfortable sofa for movie nights</figcaption></figure><figure><img src="photos/living-dining.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Open living and dining area with a bistro table and stools, wall-mounted TV, sofa and teal swivel chair"><figcaption>Open living and dining</figcaption></figure><figure><img src="photos/dining.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Round bistro table with four wood and teal stools beside the kitchen breakfast bar"><figcaption>Bistro table by the kitchen</figcaption></figure><figure><img src="photos/kitchen.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Kitchen with grey cabinets, stainless steel range, microwave and refrigerator, glass tile backsplash and a window over the sink"><figcaption>The full kitchen</figcaption></figure><figure><img src="photos/kitchen-2.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Kitchen with a stainless steel range and microwave, grey cabinets and a French-door refrigerator"><figcaption>Cook a real meal</figcaption></figure><figure><img src="photos/bedroom-yellow.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Bedroom with a queen bed in white and grey linens, yellow accent pillows and rug, a dresser, wall TV and ceiling fan"><figcaption>Queen bedroom in grey and yellow</figcaption></figure><figure><img src="photos/bedroom-yellow-2.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Grey and yellow bedroom with a queen bed, window with curtains, dresser and wall-mounted TV"><figcaption>Room to settle in for a month</figcaption></figure><figure><img src="photos/bedroom-sage.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Bedroom with a queen bed in cream linens, a sage green throw, coastal art and a ceiling fan"><figcaption>Queen bedroom in sage green</figcaption></figure><figure><img src="photos/bedroom-sage-desk.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Sage green bedroom with a desk under the window, an armchair and a wall-mounted TV"><figcaption>A desk for working from the cottage</figcaption></figure><figure><img src="photos/closet.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Closet with open shelving, hanging space, a fabric organizer, a small safe and a luggage rack"><figcaption>Closet space for a long stay</figcaption></figure></div>
+<div class="gallery" aria-label="Photos inside the cottage"><figure><a class="lb" href="photos/full/living-room.jpg"><img src="photos/living-room.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Living room with a grey sofa, a teal swivel chair, a leather armchair, a round jute rug and shuttered windows"></a><figcaption>The living room</figcaption></figure><figure><a class="lb" href="photos/full/living-room-sofa.jpg"><img src="photos/living-room-sofa.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Grey sofa with throw pillows, a coral-print rug, a floor lamp, palm-leaf art and plantation shutters"></a><figcaption>A comfortable sofa for movie nights</figcaption></figure><figure><a class="lb" href="photos/full/living-dining.jpg"><img src="photos/living-dining.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Open living and dining area with a bistro table and stools, wall-mounted TV, sofa and teal swivel chair"></a><figcaption>Open living and dining</figcaption></figure><figure><a class="lb" href="photos/full/dining.jpg"><img src="photos/dining.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Round bistro table with four wood and teal stools beside the kitchen breakfast bar"></a><figcaption>Bistro table by the kitchen</figcaption></figure><figure><a class="lb" href="photos/full/kitchen.jpg"><img src="photos/kitchen.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Kitchen with grey cabinets, stainless steel range, microwave and refrigerator, glass tile backsplash and a window over the sink"></a><figcaption>The full kitchen</figcaption></figure><figure><a class="lb" href="photos/full/kitchen-2.jpg"><img src="photos/kitchen-2.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Kitchen with a stainless steel range and microwave, grey cabinets and a French-door refrigerator"></a><figcaption>Cook a real meal</figcaption></figure><figure><a class="lb" href="photos/full/bedroom-yellow.jpg"><img src="photos/bedroom-yellow.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Bedroom with a queen bed in white and grey linens, yellow accent pillows and rug, a dresser, wall TV and ceiling fan"></a><figcaption>Queen bedroom in grey and yellow</figcaption></figure><figure><a class="lb" href="photos/full/bedroom-yellow-2.jpg"><img src="photos/bedroom-yellow-2.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Grey and yellow bedroom with a queen bed, window with curtains, dresser and wall-mounted TV"></a><figcaption>Room to settle in for a month</figcaption></figure><figure><a class="lb" href="photos/full/bedroom-sage.jpg"><img src="photos/bedroom-sage.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Bedroom with a queen bed in cream linens, a sage green throw, coastal art and a ceiling fan"></a><figcaption>Queen bedroom in sage green</figcaption></figure><figure><a class="lb" href="photos/full/bedroom-sage-desk.jpg"><img src="photos/bedroom-sage-desk.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Sage green bedroom with a desk under the window, an armchair and a wall-mounted TV"></a><figcaption>A desk for working from the cottage</figcaption></figure><figure><a class="lb" href="photos/full/closet.jpg"><img src="photos/closet.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Closet with open shelving, hanging space, a fabric organizer, a small safe and a luggage rack"></a><figcaption>Closet space for a long stay</figcaption></figure></div>
 <p class="lead" style="margin-top:28px">Arrive with your suitcase and your streaming logins. The rest is here:</p>
 <ul class="facts"><li>Utilities included</li><li>Cleaned and sanitized before you arrive</li><li>All-cotton linens, plus towels</li><li>1 Gig Wi-Fi</li><li>Weekly pool service</li><li>Beach chairs, cooler and umbrella</li><li>Parking for two cars</li></ul>
 </div>
@@ -408,6 +419,32 @@ fetch("availability.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j
   $("calnote").textContent=j.updated?`Calendar last synced ${new Date(j.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}.`:"";
   drawCal();update();
 }).catch(()=>{$("calnote").textContent="The calendar couldn't load just now. Send a request and we'll confirm your dates."});
+}
+</script>
+<div id="lbox" role="dialog" aria-modal="true" aria-label="Photo gallery"><button type="button" class="x" aria-label="Close gallery">&times;</button><button type="button" class="pv" aria-label="Previous photo">&#8249;</button><img alt=""><p></p><button type="button" class="nx" aria-label="Next photo">&#8250;</button></div>
+<script>
+{
+const box=document.getElementById("lbox"),bi=box.querySelector("img"),cap=box.querySelector("p");
+const links=[...document.querySelectorAll("a.lb")];
+let i=0,last=null;
+function show(n){
+  i=(n+links.length)%links.length;
+  const a=links[i],im=a.querySelector("img"),fc=a.closest("figure")?.querySelector("figcaption");
+  bi.src=a.href;bi.alt=im.alt;cap.textContent=`${fc?fc.textContent+" · ":""}${i+1} of ${links.length}`;
+  [i+1,i-1].forEach(k=>{const l=links[(k+links.length)%links.length];if(l)new Image().src=l.href});
+}
+function open(n){last=document.activeElement;show(n);box.classList.add("on");document.body.style.overflow="hidden";box.querySelector(".x").focus()}
+function close(){box.classList.remove("on");document.body.style.overflow="";bi.removeAttribute("src");if(last)last.focus()}
+links.forEach((a,n)=>a.addEventListener("click",e=>{e.preventDefault();open(n)}));
+box.querySelector(".x").onclick=close;
+box.querySelector(".pv").onclick=e=>{e.stopPropagation();show(i-1)};
+box.querySelector(".nx").onclick=e=>{e.stopPropagation();show(i+1)};
+box.addEventListener("click",e=>{if(e.target===box)close()});
+document.addEventListener("keydown",e=>{if(!box.classList.contains("on"))return;if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(i-1);else if(e.key==="ArrowRight")show(i+1)});
+let x0=null,y0=null;
+box.addEventListener("touchstart",e=>{if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY}else x0=null},{passive:true});
+box.addEventListener("touchend",e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))show(dx<0?i+1:i-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx))close()},{passive:true});
 }
 </script>
 </body>
