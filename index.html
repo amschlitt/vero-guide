@@ -217,12 +217,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <div class="in two">
 <div>
 <h2>Snowbird season rates</h2>
-<p class="lead">February and March are $190 a night, and January and April are $175 a night. February through April we rent by the calendar month: arrive on the 1st and check out on the 1st of the next month. December and January stays are 28 nights or longer, and a January stay checks out by February 1. Stays of 28 nights or more get 15% off the nightly rate. A $150 cleaning fee is added once per stay, and utilities are included. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
-<p class="small">December and May through July: $175 a night for stays of 28 nights or longer in December and 30 nights or longer in May to July, less the 15% long-stay discount, plus a $150 cleaning fee. August to November: send a request and we will quote you.</p>
+<p class="lead">February and March are $190 a night, and January and April are $175 a night. February through April we rent by the calendar month: arrive on the 1st and check out on the 1st of the next month. December and January stays are 28 nights or longer, and a January stay checks out by February 1. Stays of 28 nights or more that arrive by July 31, 2027 get 15% off the nightly rate. From August 2027 there is no long-stay discount. A $150 cleaning fee is added once per stay, and utilities are included. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
+<p class="small">December and May through July: $175 a night for stays of 28 nights or longer in December and 30 nights or longer in May to July, plus a $150 cleaning fee (less 15% for stays of 28 nights or more that arrive by July 31, 2027). August to November: send a request and we will quote you.</p>
 </div>
 <div>
 <div class="rates" id="ratebars"></div>
-<p class="small">Full-month price for the whole cottage with the 15% long-stay discount, before tax and the $150 cleaning fee.</p>
+<p class="small" id="ratecap">Full-month price for the whole cottage with the 15% long-stay discount, before tax and the $150 cleaning fee.</p>
 </div>
 </div>
 </section>
@@ -310,6 +310,7 @@ const CONFIG={
   cleaningFee:150,                // per stay, added once to every stay
   petFee:150,                     // one dog, per stay
   longStay:28, longStayOff:0.15,  // 15% off the nightly rent for stays of 28 nights or more (not the cleaning fee)
+  longStayEnd:"2027-07-31",       // last arrival date that gets the long-stay discount; none after
   febAlone:true,                  // February alone is 28 nights; true = February can be booked on its own (Feb 1 to Mar 1)
   rates:{1:175,2:190,3:190,4:175}, // winter month number: price per night (matches OwnerRez); shown as full-month totals
   taxRate:0.12
@@ -324,7 +325,10 @@ const today=new Date();today.setHours(0,0,0,0);
 let booked=new Set(),arr=null,dep=null;
 
 const sy=today.getMonth()>=4?today.getFullYear()+1:today.getFullYear();   // the coming January to April season
-const full=Object.entries(CONFIG.rates).map(([m,v])=>[m,v,Math.round(v*new Date(sy,m,0).getDate()*(1-CONFIG.longStayOff))]);
+const offOn=a=>a<=parse(CONFIG.longStayEnd);
+const seasonOff=offOn(new Date(sy,0,1));
+const full=Object.entries(CONFIG.rates).map(([m,v])=>[m,v,Math.round(v*new Date(sy,m,0).getDate()*(seasonOff?1-CONFIG.longStayOff:1))]);
+if(!seasonOff)$("ratecap").textContent="Full-month price for the whole cottage, before tax and the $150 cleaning fee.";
 const top=Math.max(...full.map(f=>f[2]));
 $("ratebars").innerHTML=full.map(([m,v,t])=>`<div class="rate${t===top?" peak":""}"><span>${MN[m-1]}</span><i style="width:${Math.round(t/top*100)}%"></i><span>${money(t)}</span></div>`).join("");
 
@@ -334,7 +338,7 @@ function estimate(a,d){
     const m=x.getMonth()+1,r=CONFIG.rates[m]||(CONFIG.nightlyMonths.includes(m)?CONFIG.nightly:0);
     if(r)total+=r;else quote=true;
   }
-  const n=Math.round((d-a)/864e5),off=n>=CONFIG.longStay?Math.round(total*CONFIG.longStayOff):0;
+  const n=Math.round((d-a)/864e5),off=n>=CONFIG.longStay&&offOn(a)?Math.round(total*CONFIG.longStayOff):0;
   total+=CONFIG.cleaningFee-off;
   return{total,quote,off};
 }
