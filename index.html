@@ -34,7 +34,7 @@
 {"@type":"Question","name":"Is the pool private?","acceptedAnswer":{"@type":"Answer","text":"Yes. The heated pool is in the cottage's own fenced backyard and is only for your group."}},
 {"@type":"Question","name":"How far is the beach?","acceptedAnswer":{"@type":"Answer","text":"South Beach Park is 2.2 miles away, about five minutes by car. It is one of the beaches on Orchid Island, the barrier island that holds Vero Beach's oceanfront."}},
 {"@type":"Question","name":"Is the cottage on Orchid Island?","acceptedAnswer":{"@type":"Answer","text":"No. It is on the Vero Beach mainland, a short drive from the Orchid Island beaches, with Publix, pharmacies and restaurants within a mile."}},
-{"@type":"Question","name":"What is the minimum stay?","acceptedAnswer":{"@type":"Answer","text":"January is open to stays of any length that check out by February 1. February to April are rented by the calendar month: arrive on the 1st and check out on the 1st of the next month. February can be booked on its own, Feb 1 to Mar 1. At other times, stays are 30 nights or longer."}},
+{"@type":"Question","name":"What is the minimum stay?","acceptedAnswer":{"@type":"Answer","text":"December and January stays are 28 nights or longer, and a January stay checks out by February 1. February to April are rented by the calendar month: arrive on the 1st and check out on the 1st of the next month. February can be booked on its own, Feb 1 to Mar 1. At other times, stays are 30 nights or longer."}},
 {"@type":"Question","name":"Can I work from the cottage?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is 1 Gig Xfinity internet, a dedicated workspace, charging stations, and a computer monitor in the closet that you can set up at the desk."}},
 {"@type":"Question","name":"What should I bring?","acceptedAnswer":{"@type":"Answer","text":"Your clothes, your food and drinks, and your streaming logins. The cottage is cleaned and sanitized before you arrive, and we provide all-cotton linens, bath and pool towels, shampoo, conditioner and body wash, a starter supply of toilet paper, salt, pepper and cooking oil, and a kitchen stocked with pots, pans, utensils and bakeware. Starter supplies are stocked as well: coffee and filters, dish soap, dishwasher pods, sponges, paper towels, trash bags, laundry detergent, cleaning spray and hand soap. A coffee bar, washer and dryer, hair dryer and beach setup are here too."}},
 {"@type":"Question","name":"Are pets allowed?","acceptedAnswer":{"@type":"Answer","text":"Yes, with approval: one dog is welcome, with a $150 pet fee per stay."}},
@@ -217,8 +217,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <div class="in two">
 <div>
 <h2>Snowbird season rates</h2>
-<p class="lead">February and March are $190 a night, and January and April are $175 a night. February through April we rent by the calendar month: arrive on the 1st and check out on the 1st of the next month. January is open to any length of stay that checks out by February 1. Stays of 28 nights or more get 15% off the nightly rate. A $150 cleaning fee is added once per stay, and utilities are included. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
-<p class="small">December and May through July: $175 a night for stays of 30 nights or longer, less the 15% long-stay discount, plus a $150 cleaning fee. August to November: send a request and we will quote you.</p>
+<p class="lead">February and March are $190 a night, and January and April are $175 a night. February through April we rent by the calendar month: arrive on the 1st and check out on the 1st of the next month. December and January stays are 28 nights or longer, and a January stay checks out by February 1. Stays of 28 nights or more get 15% off the nightly rate. A $150 cleaning fee is added once per stay, and utilities are included. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
+<p class="small">December and May through July: $175 a night for stays of 28 nights or longer in December and 30 nights or longer in May to July, less the 15% long-stay discount, plus a $150 cleaning fee. August to November: send a request and we will quote you.</p>
 </div>
 <div>
 <div class="rates" id="ratebars"></div>
@@ -279,7 +279,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <details><summary>Is the pool private?</summary><p>Yes. The heated pool is in the cottage's own fenced backyard and is only for your group.</p></details>
 <details><summary>How far is the beach?</summary><p>South Beach Park is 2.2 miles away, about five minutes by car. It is one of the beaches on Orchid Island, the barrier island that holds Vero Beach's oceanfront, along with the shops and restaurants of Ocean Drive.</p></details>
 <details><summary>Is the cottage on Orchid Island?</summary><p>No. It is on the Vero Beach mainland, a short drive from the Orchid Island beaches, with Publix, pharmacies and restaurants within a mile.</p></details>
-<details><summary>What is the minimum stay?</summary><p>January is open to stays of any length, as long as you check out by February 1. February to April are rented by the calendar month: arrive on the 1st and check out on the 1st of the next month. Book one month or the whole season; February can be booked on its own, Feb 1 to Mar 1. At other times, stays are 30 nights or longer.</p></details>
+<details><summary>What is the minimum stay?</summary><p>December and January stays are 28 nights or longer, and a January stay checks out by February 1. February to April are rented by the calendar month: arrive on the 1st and check out on the 1st of the next month. Book one month or the whole season; February can be booked on its own, Feb 1 to Mar 1. At other times, stays are 30 nights or longer.</p></details>
 <details><summary>Can I work from the cottage?</summary><p>Yes. There is 1 Gig Xfinity internet, a dedicated workspace, charging stations, and a computer monitor in the closet that you can set up at the desk.</p></details>
 <details><summary>What should I bring?</summary><p>Your clothes, your food and drinks, and your streaming logins. The cottage is cleaned and sanitized before you arrive, and we provide all-cotton linens, bath and pool towels, shampoo, conditioner and body wash, a starter supply of toilet paper, salt, pepper and cooking oil, and a kitchen stocked with pots, pans, utensils and bakeware. Starter supplies are stocked as well: coffee and filters, dish soap, dishwasher pods, sponges, paper towels, trash bags, laundry detergent, cleaning spray and hand soap. A coffee bar, washer and dryer, hair dryer and beach setup are here too.</p></details>
 <details><summary>Is this calendar up to date?</summary><p>Booked nights are blocked on this calendar, and we confirm every request against our booking calendar before anything is charged.</p></details>
@@ -303,7 +303,8 @@ const CONFIG={
   email:["amschlitt","gmail.com"].join("@"), // booking inbox, split so address scrapers miss it
   minNights:30,
   season:[1,2,3,4],               // winter months (Feb to Apr booked as whole months)
-  flex:[1],                       // winter months open to any stay length, as long as the guest checks out by the 1st of the next month
+  flex:[1],                       // winter months open to any arrival day, as long as the guest checks out by the 1st of the next month
+  shortMin:28, shortMonths:[12,1], // stays entirely in December and January need 28+ nights (matches Airbnb and OwnerRez)
   nightly:175,                    // per night in December and May to July (matches OwnerRez)
   nightlyMonths:[12,5,6,7],       // other months priced by the night; August to November is quoted
   cleaningFee:150,                // per stay, added once to every stay
@@ -346,12 +347,12 @@ const feb=(a,d)=>a.getMonth()===1&&a.getDate()===1&&+d===+next1(a);
 const isFlex=d=>CONFIG.flex.includes(d.getMonth()+1);
 const whole=d=>inSeason(d)&&!isFlex(d);                                       // months booked only as whole months
 const partFlex=(a,d)=>{for(let x=new Date(a);x<d;x.setDate(x.getDate()+1))if(isFlex(x)&&(a>first(x)||d<next1(x)))return true;return false};
-const flexOnly=(a,d)=>{for(let x=new Date(a);x<d;x.setDate(x.getDate()+1))if(!isFlex(x))return false;return true};
+const shortOnly=(a,d)=>{for(let x=new Date(a);x<d;x.setDate(x.getDate()+1))if(!CONFIG.shortMonths.includes(x.getMonth()+1))return false;return true};
 function seasonRule(a,d){
   for(let x=new Date(a);x<d;x.setDate(x.getDate()+1)){
     if(isFlex(x)){
       if(a>first(x)&&d>next1(x))
-        return `${MN[x.getMonth()]} stays can be any length, but please check out by ${MN[(x.getMonth()+1)%12]} 1. To stay on into ${MN[(x.getMonth()+1)%12]}, arrive ${MN[x.getMonth()]} 1.`;
+        return `${MN[x.getMonth()]} stays need to check out by ${MN[(x.getMonth()+1)%12]} 1. To stay on into ${MN[(x.getMonth()+1)%12]}, arrive ${MN[x.getMonth()]} 1.`;
     }else if(inSeason(x)&&(a>first(x)||d<next1(x)))
       return `${MN[x.getMonth()]} is booked as a whole month only: arrive ${MN[x.getMonth()]} 1 and check out ${MN[(x.getMonth()+1)%12]} 1.`;
   }
@@ -367,7 +368,8 @@ function update(){
   if(c){e.className="full bad";e.textContent=`Sorry, ${parse(c).toLocaleDateString("en-US",{month:"long",day:"numeric"})} is already booked. Please choose other dates.`;drawSel();return}
   const rule=seasonRule(arr,dep);
   if(rule){e.className="full bad";e.textContent=rule;drawSel();return}
-  if(n<CONFIG.minNights&&!feb(arr,dep)&&!flexOnly(arr,dep)){e.className="full bad";e.textContent=`That's ${n} nights. Stays are ${CONFIG.minNights} nights or longer.`;drawSel();return}
+  const min=shortOnly(arr,dep)?CONFIG.shortMin:CONFIG.minNights;
+  if(n<min&&!feb(arr,dep)){e.className="full bad";e.textContent=`That's ${n} nights. ${shortOnly(arr,dep)?"December and January stays":"Stays"} are ${min} nights or longer.`;drawSel();return}
   const est=estimate(arr,dep),{quote,off}=est,dogs=$("pe").selectedIndex,pet=dogs*CONFIG.petFee,total=est.total+pet;
   e.textContent=quote
     ?`${n} nights. Some of these dates are in August to November, so we'll send you a quote.`
