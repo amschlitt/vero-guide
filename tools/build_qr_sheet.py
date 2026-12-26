@@ -7,7 +7,7 @@ from reportlab.lib.units import inch
 from reportlab.lib.colors import black, HexColor
 from reportlab.pdfbase.pdfmetrics import stringWidth
 B="https://amschlitt.github.io/vero-guide/"
-items=[("Welcome Book","Start here: everything about the house and area","welcome/"),
+items=[("Welcome","Start here: everything about the house and area","welcome/"),
 ("House information","What is in the house, rules and pool safety","welcome/house/"),
 ("Check-in and check-out","Times, door code and departure checklist","welcome/stay/"),
 ("Food and drinks","Restaurants, bars, coffee and groceries","welcome/eat/"),
