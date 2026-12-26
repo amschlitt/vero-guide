@@ -1,6 +1,6 @@
 import re,base64,posixpath,subprocess,os,sys
 # Usage: python3 tools/build_welcome_pdf.py OUT_PDF   (run from anywhere; builds from the pages in this repo)
-OUT=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else 'Welcome_Book_1381_3rd_Court.pdf')
+OUT=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else 'Welcome_Book_Sage_Palm.pdf')
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 B="https://amschlitt.github.io/vero-guide/"
 def read(p): return open(p,encoding='utf-8').read()
@@ -46,7 +46,7 @@ ol.steps li,tr,p{break-inside:avoid}h2+p{break-after:avoid}
 ol.steps li{padding:8px 0 8px 40px}
 a{color:#0f766e}a.map{color:#5b6b70}
 '''
-html=f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Welcome Book - 1381 3rd Court</title><style>{css}{pc}</style></head><body><main class="wrap"><div class="cover"><img src="data:image/jpeg;base64,{img}" alt="Private heated pool"><h1>Welcome Book</h1><p>1381 3rd Court · Vero Beach, FL</p></div>{intro}{toc}{body}</main></body></html>'
+html=f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Welcome Book - The Sage Palm &amp; Swim</title><style>{css}{pc}</style></head><body><main class="wrap"><div class="cover"><img src="data:image/jpeg;base64,{img}" alt="Private heated pool"><h1>Welcome Book</h1><p>The Sage Palm &amp; Swim · Vero Beach, FL</p></div>{intro}{toc}{body}</main></body></html>'
 import tempfile
 TMP=os.path.join(tempfile.mkdtemp(),'wb_site.html')
 open(TMP,'w',encoding='utf-8').write(html)

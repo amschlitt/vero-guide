@@ -35,8 +35,8 @@ def wrap(t,f,s,w):
         else: out.append(cur);cur=wd
     return out+[cur]
 import sys
-c=canvas.Canvas(sys.argv[1] if len(sys.argv)>1 else "QR_Codes_1381_3rd_Court.pdf",pagesize=letter)
-c.setTitle("QR codes - 1381 3rd Court")
+c=canvas.Canvas(sys.argv[1] if len(sys.argv)>1 else "QR_Codes_Sage_Palm.pdf",pagesize=letter)
+c.setTitle("QR codes - The Sage Palm & Swim")
 for i,(title,sub,path) in enumerate(items):
     k=i%12
     if k==0 and i: c.showPage()
