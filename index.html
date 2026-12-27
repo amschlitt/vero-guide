@@ -227,6 +227,17 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 </div>
 </section>
 
+<section class="band" id="reviews" hidden>
+<div class="in">
+<h2>What guests say</h2>
+<p class="lead">Reviews from guests who have stayed at the cottage.</p>
+<!-- OwnerRez Reviews widget (hidden in OwnerRez until a review is approved) -->
+<div class="ownerrez-widget" data-widget-type="VeroPoolHouse.com reviews - Reviews" data-widgetId="dd7376c0667846799ff5106345898bfb"></div>
+<script src="https://app.ownerrez.com/widget.js"></script>
+</div>
+</section>
+<script>if(new URLSearchParams(location.search).get("reviews")==="show")document.getElementById("reviews").hidden=false;</script>
+
 <section class="band book" id="dates">
 <div class="in">
 <h2>Check dates and request your stay</h2>
