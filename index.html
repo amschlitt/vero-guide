@@ -334,7 +334,7 @@ const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const money=n=>"$"+Math.round(n).toLocaleString("en-US");
 const today=new Date();today.setHours(0,0,0,0);
-let booked=new Set(),arr=null,dep=null,depAuto=false,autoBad=false;   // depAuto: departure was filled in as arrival + 2 days, not picked yet
+let booked=new Set(),arr=null,dep=null,depAuto=false,autoBad=false;   // depAuto: departure was filled in as arrival + 30 days, not picked yet
 
 const sy=today.getMonth()>=4?today.getFullYear()+1:today.getFullYear();   // the coming January to April season
 const offOn=a=>a<=parse(CONFIG.longStayEnd);
@@ -431,7 +431,7 @@ $("cal").addEventListener("click",ev=>{
   depFrom();update();
 });
 function depFrom(){const n=arr?new Date(arr.getFullYear(),arr.getMonth(),arr.getDate()+1):today;$("dep").min=iso(n)}   // departure picker opens on the arrival month
-function autoDep(){if(arr&&(!dep||dep<=arr||depAuto)){dep=new Date(arr.getFullYear(),arr.getMonth(),arr.getDate()+2);depAuto=true}}   // default departure: arrival + 2 days
+function autoDep(){if(arr&&(!dep||dep<=arr||depAuto)){dep=new Date(arr.getFullYear(),arr.getMonth(),arr.getDate()+30);depAuto=true}}   // default departure: arrival + 30 days
 $("arr").addEventListener("change",()=>{arr=$("arr").value?parse($("arr").value):null;if(!arr&&depAuto){dep=null;depAuto=false}autoDep();$("dep").value=dep?iso(dep):"";depFrom();update()});
 $("dep").addEventListener("change",()=>{dep=$("dep").value?parse($("dep").value):null;depAuto=false;update()});
 $("arr").min=$("dep").min=iso(today);
