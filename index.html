@@ -433,7 +433,7 @@ $("cal").addEventListener("click",ev=>{
   depFrom();update();
 });
 function depFrom(){const n=arr?new Date(arr.getFullYear(),arr.getMonth(),arr.getDate()+1):today;$("dep").min=iso(n)}   // departure picker opens on the arrival month
-function autoDep(){if(arr&&(!dep||dep<=arr||depAuto)){dep=new Date(arr.getFullYear(),arr.getMonth(),arr.getDate()+30);depAuto=true}}   // default departure: arrival + 30 days
+function autoDep(){if(arr&&(!dep||dep<=arr||depAuto)){dep=new Date(arr.getFullYear(),arr.getMonth(),arr.getDate()+(fallArr(arr)?CONFIG.fallMin:30));depAuto=true}}   // default departure: arrival + 30 days, or + 2 nights for August to November arrivals
 $("arr").addEventListener("change",()=>{arr=$("arr").value?parse($("arr").value):null;if(!arr&&depAuto){dep=null;depAuto=false}autoDep();$("dep").value=dep?iso(dep):"";depFrom();update()});
 $("dep").addEventListener("change",()=>{dep=$("dep").value?parse($("dep").value):null;depAuto=false;update()});
 $("arr").min=$("dep").min=iso(today);
