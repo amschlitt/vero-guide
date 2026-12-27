@@ -390,7 +390,7 @@ function update(){
   const rule=seasonRule(arr,dep),pick="Now pick your departure date. ";
   if(rule){if(depAuto){autoBad=true;e.textContent=pick+rule}else{e.className="full bad";e.textContent=rule}drawSel();return}
   const min=fallArr(arr)?CONFIG.fallMin:shortOnly(arr,dep)?CONFIG.shortMin:CONFIG.minNights;
-  if(n<min&&!feb(arr,dep)&&!oneMonth(arr,dep)){const who=fallArr(arr)?"August to November stays":shortOnly(arr,dep)?"December and January stays":"Stays";if(depAuto){autoBad=true;e.textContent=`${pick}${who} are ${min} nights or longer.`}else{e.className="full bad";e.textContent=`That's ${n} nights. ${who} are ${min} nights or longer.`}drawSel();return}
+  if(n<min&&!feb(arr,dep)&&!oneMonth(arr,dep)){const who=fallArr(arr)?"August to November stays":shortOnly(arr,dep)?"December and January stays":"Stays";if(depAuto){autoBad=true;e.textContent=`${pick}${who} are ${min} nights or longer.`}else{e.className="full bad";e.textContent=`That's ${n} night${n===1?"":"s"}. ${who} are ${min} nights or longer.`}drawSel();return}
   const est=estimate(arr,dep),{quote,off}=est,dogs=$("pe").selectedIndex,pet=dogs*CONFIG.petFee,total=est.total+pet;
   e.textContent=quote
     ?`${n} nights. Some of these dates are in August to November, so we'll send you a quote.`
