@@ -334,7 +334,7 @@ const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const money=n=>"$"+Math.round(n).toLocaleString("en-US");
 const today=new Date();today.setHours(0,0,0,0);
-let booked=new Set(),arr=null,dep=null;
+let booked=new Set(),arr=null,dep=null,depAuto=false,autoBad=false;   // depAuto: departure was filled in as arrival + 2 days, not picked yet
 
 const sy=today.getMonth()>=4?today.getFullYear()+1:today.getFullYear();   // the coming January to April season
 const offOn=a=>a<=parse(CONFIG.longStayEnd);
@@ -384,10 +384,11 @@ function update(){
   if(n<=0){e.className="full bad";e.textContent="Departure needs to be after arrival.";drawSel();return}
   const c=clash(arr,dep);
   if(c){e.className="full bad";e.textContent=`Sorry, ${parse(c).toLocaleDateString("en-US",{month:"long",day:"numeric"})} is already booked. Please choose other dates.`;drawSel();return}
-  const rule=seasonRule(arr,dep);
-  if(rule){e.className="full bad";e.textContent=rule;drawSel();return}
+  autoBad=false;
+  const rule=seasonRule(arr,dep),pick="Now pick your departure date. ";
+  if(rule){if(depAuto){autoBad=true;e.textContent=pick+rule}else{e.className="full bad";e.textContent=rule}drawSel();return}
   const min=shortOnly(arr,dep)?CONFIG.shortMin:CONFIG.minNights;
-  if(n<min&&!feb(arr,dep)&&!oneMonth(arr,dep)){e.className="full bad";e.textContent=`That's ${n} nights. ${shortOnly(arr,dep)?"December and January stays":"Stays"} are ${min} nights or longer.`;drawSel();return}
+  if(n<min&&!feb(arr,dep)&&!oneMonth(arr,dep)){const who=shortOnly(arr,dep)?"December and January stays":"Stays";if(depAuto){autoBad=true;e.textContent=`${pick}${who} are ${min} nights or longer.`}else{e.className="full bad";e.textContent=`That's ${n} nights. ${who} are ${min} nights or longer.`}drawSel();return}
   const est=estimate(arr,dep),{quote,off}=est,dogs=$("pe").selectedIndex,pet=dogs*CONFIG.petFee,total=est.total+pet;
   e.textContent=quote
     ?`${n} nights. Some of these dates are in August to November, so we'll send you a quote.`
@@ -418,18 +419,21 @@ function drawCal(){
 $("cal").addEventListener("click",ev=>{
   const b=ev.target.closest(".day[data-d]");if(!b||b.disabled)return;
   const d=parse(b.dataset.d);
+  if(depAuto){dep=null;depAuto=false}
   if(arr&&dep&&+dep===+first(dep)&&whole(d)&&+d===+lastDay(new Date(dep.getFullYear(),dep.getMonth()-1,1))){dep=d}   // check out on the month's last day instead of the 1st
   else if(arr&&dep&&+dep===+lastDay(dep)&&whole(d)&&+first(d)===+next1(dep)){dep=next1(d)}                        // from a last-day checkout, add the next month
   else if(arr&&dep&&whole(d)&&d>=dep&&+dep===+first(d)){dep=next1(d)}        // extend by a whole month
   else if(arr&&!dep&&d>arr){dep=whole(d)&&+d!==+first(d)?next1(d):d}
   else if(whole(d)){arr=first(d);dep=next1(d)}                                // start a whole month
   else{arr=d;dep=null}
+  autoDep();
   $("arr").value=arr?iso(arr):"";$("dep").value=dep?iso(dep):"";
   depFrom();update();
 });
 function depFrom(){const n=arr?new Date(arr.getFullYear(),arr.getMonth(),arr.getDate()+1):today;$("dep").min=iso(n)}   // departure picker opens on the arrival month
-$("arr").addEventListener("change",()=>{arr=$("arr").value?parse($("arr").value):null;depFrom();update()});
-$("dep").addEventListener("change",()=>{dep=$("dep").value?parse($("dep").value):null;update()});
+function autoDep(){if(arr&&(!dep||dep<=arr||depAuto)){dep=new Date(arr.getFullYear(),arr.getMonth(),arr.getDate()+2);depAuto=true}}   // default departure: arrival + 2 days
+$("arr").addEventListener("change",()=>{arr=$("arr").value?parse($("arr").value):null;if(!arr&&depAuto){dep=null;depAuto=false}autoDep();$("dep").value=dep?iso(dep):"";depFrom();update()});
+$("dep").addEventListener("change",()=>{dep=$("dep").value?parse($("dep").value):null;depAuto=false;update()});
 $("arr").min=$("dep").min=iso(today);
 
 $("req").addEventListener("submit",ev=>{
@@ -438,6 +442,7 @@ $("req").addEventListener("submit",ev=>{
   const need=[["nm","your name"],["em","your email"]].filter(([id])=>!$(id).value.trim()).map(x=>x[1]);
   if(!arr||!dep)need.unshift("your dates");
   if(need.length){o.textContent="Please add "+need.join(" and ")+".";return}
+  if(depAuto&&autoBad){o.textContent="Please choose your departure date.";return}
   if($("est").classList.contains("bad")){o.textContent="Please choose open dates that fit the stay rules shown above the form.";return}
   const f=d=>d.toLocaleDateString("en-US",{weekday:"short",month:"long",day:"numeric",year:"numeric"});
   const body=[`Booking request: The Sage Palm & Swim, Vero Beach`,``,`Arrival: ${f(arr)}`,`Departure: ${f(dep)}`,$("est").textContent,``,`Name: ${$("nm").value}`,`Email: ${$("em").value}`,`Phone: ${$("ph").value}`,`Guests: ${$("gu").value}`,`Pets: ${$("pe").value}`,`Home city and state: ${$("ho").value}`,``,`Message: ${$("ms").value}`].join("\n");
