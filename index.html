@@ -216,7 +216,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <div class="in two">
 <div>
 <h2>Snowbird season rates</h2>
-<p class="lead">February is $300 a night, March is $219 a night, and January and April are $201 a night. February through April we rent by the calendar month: arrive on the 1st and check out on the last day of the month or the 1st of the next month, for example March 1 to March 31 or March 1 to April 1. December and January stays are 28 nights or longer, and a January stay checks out by February 1. Stays of 27 nights or more that arrive by July 31, 2027 get 15% off the nightly rate. From August 2027 there is no long-stay discount. A $150 cleaning fee is added once per stay, and utilities are included. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
+<p class="lead">February and March are $300 a night, and January and April are $201 a night. February through April we rent by the calendar month: arrive on the 1st and check out on the last day of the month or the 1st of the next month, for example March 1 to March 31 or March 1 to April 1. December and January stays are 28 nights or longer, and a January stay checks out by February 1. Stays of 27 nights or more that arrive by July 31, 2027 get 15% off the nightly rate. From August 2027 there is no long-stay discount. A $150 cleaning fee is added once per stay, and utilities are included. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
 <p class="small">December and May through July: $201 a night for stays of 28 nights or longer in December and 3 nights or longer in May to July, plus a $150 cleaning fee (less 15% for stays of 27 nights or more that arrive by July 31, 2027). August to November: $175 a night for stays of 2 nights or longer, plus a $150 cleaning fee.</p>
 </div>
 <div>
@@ -325,7 +325,7 @@ const CONFIG={
   longStay:27, longStayOff:0.15,  // 15% off the nightly rent for stays of 27 nights or more (not the cleaning fee)
   longStayEnd:"2027-07-31",       // last arrival date that gets the long-stay discount; none after
   febAlone:true,                  // true = February can be booked on its own: Feb 1 to Feb 28 or Feb 1 to Mar 1
-  rates:{1:201,2:300,3:219,4:201}, // winter month number: price per night (raised 15% on Dec 27, 2026; February $300 on Dec 31, 2026); shown as full-month totals
+  rates:{1:201,2:300,3:300,4:201}, // winter month number: price per night (raised 15% on Dec 27, 2026; February and March $300 on Dec 31, 2026); shown as full-month totals
   taxRate:0.12
 };
 const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
