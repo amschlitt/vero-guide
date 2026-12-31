@@ -216,8 +216,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 <div class="in two">
 <div>
 <h2>Snowbird season rates</h2>
-<p class="lead">February and March are $300 a night, and January and April are $201 a night. February through April we rent by the calendar month: arrive on the 1st and check out on the last day of the month or the 1st of the next month, for example March 1 to March 31 or March 1 to April 1. December and January stays are 28 nights or longer, and a January stay checks out by February 1. Stays of 27 nights or more that arrive by July 31, 2027 get 15% off the nightly rate. From August 2027 there is no long-stay discount. A $150 cleaning fee is added once per stay, and utilities are included. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
-<p class="small">December and May through July: $201 a night for stays of 28 nights or longer in December and 3 nights or longer in May to July, plus a $150 cleaning fee (less 15% for stays of 27 nights or more that arrive by July 31, 2027). August to November: $175 a night for stays of 2 nights or longer, plus a $150 cleaning fee.</p>
+<p class="lead">February and March are $300 a night, January is $250 a night, and April is $201 a night. February through April we rent by the calendar month: arrive on the 1st and check out on the last day of the month or the 1st of the next month, for example March 1 to March 31 or March 1 to April 1. December and January stays are 28 nights or longer, and a January stay checks out by February 1. Stays of 27 nights or more that arrive by July 31, 2027 get 15% off the nightly rate. From August 2027 there is no long-stay discount. A $150 cleaning fee is added once per stay, and utilities are included. Florida sales tax and Indian River County tourist tax (12% in total) are added to stays of six months or less.</p>
+<p class="small">December: $250 a night for stays of 28 nights or longer, plus a $150 cleaning fee. May through July: $201 a night for stays of 3 nights or longer, plus a $150 cleaning fee (less 15% for stays of 27 nights or more that arrive by July 31, 2027). August to November: $175 a night for stays of 2 nights or longer, plus a $150 cleaning fee.</p>
 </div>
 <div>
 <div class="rates" id="ratebars"></div>
@@ -315,8 +315,9 @@ const CONFIG={
   season:[1,2,3,4],               // winter months (Feb to Apr booked as whole months)
   flex:[1],                       // winter months open to any arrival day, as long as the guest checks out by the 1st of the next month
   shortMin:28, shortMonths:[12,1], // stays entirely in December and January need 28+ nights (matches Airbnb and OwnerRez)
-  nightly:201,                    // per night in December and May to July (raised 15% on Dec 27, 2026)
-  nightlyMonths:[12,5,6,7],       // other months priced by the night
+  nightly:201,                    // per night in May to July (raised 15% on Dec 27, 2026)
+  nightlyMonths:[5,6,7],          // other months priced by the night
+  decRate:250,                    // per night in December (Andrea, Dec 31, 2026)
   fallRate:175, fallMonths:[8,9,10,11], // August to November: flat $175 a night (Andrea, Dec 27, 2026)
   summerMonths:[5,6,7], summerMin:3, // stays that arrive May to July need 3+ nights, matching Airbnb (Andrea, Dec 27, 2026)
   fallMin:2,                      // stays that arrive August to November need 2+ nights (Andrea, Dec 27, 2026)
@@ -325,7 +326,7 @@ const CONFIG={
   longStay:27, longStayOff:0.15,  // 15% off the nightly rent for stays of 27 nights or more (not the cleaning fee)
   longStayEnd:"2027-07-31",       // last arrival date that gets the long-stay discount; none after
   febAlone:true,                  // true = February can be booked on its own: Feb 1 to Feb 28 or Feb 1 to Mar 1
-  rates:{1:201,2:300,3:300,4:201}, // winter month number: price per night (raised 15% on Dec 27, 2026; February and March $300 on Dec 31, 2026); shown as full-month totals
+  rates:{1:250,2:300,3:300,4:201}, // winter month number: price per night (raised 15% on Dec 27, 2026; January $250, February and March $300 on Dec 31, 2026); shown as full-month totals
   taxRate:0.12
 };
 const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -348,7 +349,7 @@ $("ratebars").innerHTML=full.map(([m,v,t])=>`<div class="rate"><span>${MN[m-1]}<
 function estimate(a,d){
   let total=0,quote=false;
   for(let x=new Date(a);x<d;x.setDate(x.getDate()+1)){
-    const m=x.getMonth()+1,r=CONFIG.rates[m]||(CONFIG.nightlyMonths.includes(m)?CONFIG.nightly:CONFIG.fallMonths.includes(m)?CONFIG.fallRate:0);
+    const m=x.getMonth()+1,r=CONFIG.rates[m]||(m===12?CONFIG.decRate:CONFIG.nightlyMonths.includes(m)?CONFIG.nightly:CONFIG.fallMonths.includes(m)?CONFIG.fallRate:0);
     if(r)total+=r;else quote=true;
   }
   const n=Math.round((d-a)/864e5),off=n>=CONFIG.longStay&&offOn(a)?Math.round(total*CONFIG.longStayOff):0;
