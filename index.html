@@ -101,7 +101,6 @@ nav a.cta{background:var(--tc);padding:8px 16px;border-radius:999px;opacity:1}
 .rates{display:grid;gap:12px;margin:18px 0}
 .rate{display:grid;grid-template-columns:88px minmax(0,1fr) 92px;align-items:center;gap:12px;font-weight:600}
 .rate i{display:block;height:26px;border-radius:6px;background:var(--pool)}
-.rate.peak i{background:var(--tc)}
 .rate span:last-child{text-align:right;font-family:Outfit,sans-serif;font-size:20px}
 .book{background:var(--deep);color:#fff}
 .book .lead{color:#cfe9e8}
@@ -344,7 +343,7 @@ const seasonOff=offOn(new Date(sy,0,1));
 const full=Object.entries(CONFIG.rates).map(([m,v])=>[m,v,Math.round(v*new Date(sy,m,0).getDate()*(seasonOff?1-CONFIG.longStayOff:1))]);
 if(!seasonOff)$("ratecap").textContent="Full-month price for the whole cottage, before tax and the $150 cleaning fee.";
 const top=Math.max(...full.map(f=>f[2]));
-$("ratebars").innerHTML=full.map(([m,v,t])=>`<div class="rate${t===top?" peak":""}"><span>${MN[m-1]}</span><i style="width:${Math.round(t/top*100)}%"></i><span>${money(t)}</span></div>`).join("");
+$("ratebars").innerHTML=full.map(([m,v,t])=>`<div class="rate"><span>${MN[m-1]}</span><i style="width:${Math.round(t/top*100)}%"></i><span>${money(t)}</span></div>`).join("");
 
 function estimate(a,d){
   let total=0,quote=false;
